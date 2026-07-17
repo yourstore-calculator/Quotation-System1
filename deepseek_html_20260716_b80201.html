@@ -1,0 +1,3456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Wave Service - نظام الكوتيشنات المتقدم</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    /* ===== جميع الأنماط الكاملة (نفس النسخة السابقة) ===== */
+    :root{
+      --primary: #1e3a8a;
+      --primary-light: #3b5b9b;
+      --primary-soft: #e8edf9;
+      --accent: #c9a23d;
+      --accent-light: #f5e7c8;
+      --bg: #f4f7fc;
+      --bg-gradient: linear-gradient(135deg, #f4f7fc 0%, #eef2f9 100%);
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-light: #475569;
+      --border: #d1d9e6;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.12);
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --success: #0f7a34;
+      --success-light: #dcfce7;
+      --whatsapp: #25D366;
+      --blue:#1e3a8a;
+      --blue-dark:#0f2b6b;
+      --cyan:#bfdbfe;
+      --bg2:#f1f5f9;
+      --muted:#64748b;
+      --shadow:0 10px 25px rgba(0,0,0,.06);
+      --white:#fff;
+      --col-no: 6%;
+      --col-h: 7%;
+      --col-w: 7%;
+      --col-m2: 8%;
+      --col-q: 5%;
+      --col-style: 18%;
+      --col-price: 9%;
+      --col-total: 9%;
+      --col-note: 15%;
+      --col-desc: 16%;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: var(--bg-gradient);
+      font-family: 'Cairo', 'Tajawal', Tahoma, Arial, sans-serif;
+      color: var(--text);
+    }
+    .hidden{ display:none !important; }
+    .admin-wrap{ display:none; }
+    .app{
+      max-width:1380px;
+      margin:18px auto;
+      padding:0 14px 40px;
+      transition:max-width .2s ease, padding .2s ease;
+    }
+    body.quote-only-mode .app{
+      max-width: calc(100vw - 20px);
+      margin: 10px auto;
+      padding: 0 10px 20px;
+    }
+    .panel{
+      background: var(--card-bg);
+      border-radius: 32px;
+      box-shadow: var(--shadow-md);
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .panel:hover{ box-shadow: var(--shadow-lg); }
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .quick-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      border:none;
+      border-radius: 60px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.3);
+      cursor:pointer;
+    }
+    .btn i{ font-size: 1rem; }
+    .btn:hover{ transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn-primary{ background: var(--primary); color: white; }
+    .btn-secondary{ background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-light); }
+    .btn-dark{ background: var(--text); color: white; }
+    .btn-danger{ background: var(--danger-light); color: var(--danger); border: 1px solid var(--danger); }
+    .btn-success{ background: var(--success-light); color: var(--success); border: 1px solid var(--success); }
+    .btn-whatsapp{ background: var(--whatsapp); color: white; }
+    .btn-outline{ background: transparent; border: 2px solid var(--primary); color: var(--primary); box-shadow: none; }
+    .btn-outline:hover{ background: var(--primary-soft); }
+    .btn-warning{ background: #f59e0b; color: white; }
+    .brand h1{
+      margin:0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .brand p{
+      margin:4px 0 0;
+      color: var(--text-light);
+    }
+    .section-title{
+      color: var(--primary);
+      font-size: 1.5rem;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 8px;
+      margin:0;
+    }
+    .section-title::after{
+      content:'';
+      position:absolute;
+      bottom:0;
+      right:0;
+      width:80px;
+      height:4px;
+      background: linear-gradient(to left, var(--accent), var(--primary));
+      border-radius:4px;
+    }
+    .grid-2,.grid-3,.grid-4,.grid-5,.grid-6{
+      display:grid;
+      gap:12px;
+    }
+    .grid-2{ grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .grid-3{ grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .grid-4{ grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .grid-5{ grid-template-columns: repeat(5,minmax(0,1fr)); }
+    .grid-6{ grid-template-columns: repeat(6,minmax(0,1fr)); }
+    .field label{
+      color: var(--primary);
+      font-weight: 600;
+      display:block;
+      margin-bottom:6px;
+    }
+    .field input,
+    .field select,
+    .field textarea{
+      width:100%;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 12px;
+      font-family: 'Cairo', sans-serif;
+      background: rgba(255,255,255,0.8);
+      transition: all 0.2s;
+      font-size: 0.85rem;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus{
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-light);
+      outline:none;
+    }
+    .field input[type="text"][inputmode="decimal"]{
+      direction:ltr;
+      text-align:left;
+    }
+    .note{
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      border-radius: 20px;
+      padding:12px 14px;
+      line-height:1.9;
+    }
+    .item-card{
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ffffff, #f8fcff);
+      box-shadow: var(--shadow-md);
+      padding: 12px 10px;
+      min-height: 420px;
+      display:flex;
+      flex-direction:column;
+    }
+    .item-card:hover{
+      transform: scale(1.01);
+      box-shadow: var(--shadow-lg);
+    }
+    .item-head{
+      padding: 0 5px 8px 5px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding:3px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      display:inline-block;
+      margin-top:4px;
+    }
+    .preview-box{
+      border-radius:20px;
+      min-height:50px;
+      background:#f8fafc;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px;
+      border:1px solid #e5e7eb;
+      text-align:center;
+      overflow:hidden;
+    }
+    .saved-quotes-list{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+    }
+    .saved-quote-card{
+      background:#fff;
+      border-radius:24px;
+      box-shadow:var(--shadow-sm);
+      padding:14px;
+      border:1px solid #e5e7eb;
+    }
+    .saved-quote-card h4{
+      margin:0 0 8px;
+      color:var(--primary);
+    }
+    table{
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:var(--shadow-sm);
+      width:100%;
+      border-collapse:collapse;
+    }
+    table th{
+      background:var(--primary);
+      color:white;
+    }
+    .quotation-page{
+      background:white;
+      border-radius:32px;
+      box-shadow:var(--shadow-lg);
+      padding:20px;
+      width:100%;
+      overflow-x:auto;
+    }
+    body.quote-only-mode .quotation-page{
+      width:100%;
+    }
+    .quote-sheet{
+      width:100%;
+    }
+    body.quote-only-mode #quotationPanel{
+      display:block !important;
+      margin-bottom:0;
+    }
+    .quote-header{
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      align-items:center;
+      gap:20px;
+      margin-bottom:30px;
+      padding-bottom:15px;
+      border-bottom:2px solid var(--primary-soft);
+    }
+    .quote-header .left{
+      text-align:left;
+      font-size:0.9rem;
+      color:var(--text-light);
+    }
+    .quote-header .left[contenteditable="true"]{
+      background: #fef9e3;
+      border-radius: 12px;
+      padding: 4px 8px;
+      min-width: 100px;
+    }
+    .quote-header .right{
+      text-align:right;
+      font-size:0.9rem;
+      color:var(--text-light);
+    }
+    .quote-header .right[contenteditable="true"]{
+      background: #fef9e3;
+      border-radius: 12px;
+      padding: 4px 8px;
+      min-width: 100px;
+    }
+    .quote-header .center{
+      text-align:center;
+    }
+    .quote-company-row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:8px;
+    }
+    .quote-logo{
+      width:70px;
+      height:70px;
+      object-fit:contain;
+      display:none;
+      border-radius:12px;
+      background:#f8fafc;
+      padding:4px;
+    }
+    .quote-company{
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+    .quote-company[contenteditable="true"]{
+      background: #fef9e3;
+      border-radius: 12px;
+      padding: 4px 12px;
+      display: inline-block;
+    }
+    .quote-sr{
+      color: var(--accent);
+      font-weight:700;
+      margin:8px 0 4px;
+      font-size:1rem;
+      background: var(--accent-light);
+      display:inline-block;
+      padding:4px 12px;
+      border-radius:40px;
+    }
+    .quote-sr[contenteditable="true"]{
+      background: #fff0cc;
+      cursor: text;
+    }
+    .quote-customer{
+      border: 2px solid var(--primary);
+      border-radius: 60px;
+      background: var(--primary-soft);
+      padding:8px 24px;
+      margin:12px auto 0;
+      display:inline-block;
+      min-width: 260px;
+      text-align:center;
+      font-weight:700;
+      font-size:1.1rem;
+    }
+    .quote-customer[contenteditable="true"]{
+      background: #fef9e3;
+      cursor: text;
+    }
+    .quotation-table{
+      width:100%;
+      border-collapse:collapse;
+      table-layout:fixed;
+      margin:20px 0;
+      box-shadow:var(--shadow-sm);
+    }
+    .quotation-table th,
+    .quotation-table td{
+      border:1px solid #e2e8f0;
+      text-align:center;
+      padding:10px 8px;
+      font-size:14px;
+      font-weight:600;
+      background:#fff;
+      word-break:break-word;
+      vertical-align:middle;
+    }
+    .quotation-table thead th{
+      background:var(--blue);
+      color:#fff;
+      position:relative;
+      user-select:none;
+      font-weight:700;
+      padding:12px 8px;
+      font-size:15px;
+    }
+    .quotation-table tbody tr:hover td{
+      background:#f8fafc;
+    }
+    .quotation-table th.col-no, .quotation-table td.col-no{ width:var(--col-no); }
+    .quotation-table th.col-h, .quotation-table td.col-h{ width:var(--col-h); }
+    .quotation-table th.col-w, .quotation-table td.col-w{ width:var(--col-w); }
+    .quotation-table th.col-m2, .quotation-table td.col-m2{ width:var(--col-m2); }
+    .quotation-table th.col-q, .quotation-table td.col-q{ width:var(--col-q); }
+    .quotation-table th.col-style, .quotation-table td.col-style{ width:var(--col-style); }
+    .quotation-table th.col-price, .quotation-table td.col-price{ width:var(--col-price); }
+    .quotation-table th.col-total, .quotation-table td.col-total{ width:var(--col-total); }
+    .quotation-table th.col-note, .quotation-table td.col-note{ width:var(--col-note); }
+    .quotation-table th.col-desc, .quotation-table td.col-desc{ width:var(--col-desc); }
+    .style-cell{
+      padding:0 !important;
+      background:#f9f9f9;
+      height: auto !important;
+    }
+    .style-img-container {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .style-img {
+      width: 100% !important;
+      height: auto !important;
+      display: block;
+      object-fit: contain;
+    }
+    .edit-image-btn {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s;
+      font-size: 12px;
+      z-index: 10;
+    }
+    .style-img-container:hover .edit-image-btn {
+      opacity: 1;
+    }
+    .style-placeholder{
+      width:100%;
+      height:100px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#f1f5f9;
+      font-size:12px;
+      font-weight:normal;
+      color:var(--muted);
+      position: relative;
+    }
+    .placeholder-edit {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 10px;
+    }
+    .editable-input{
+      width:100%;
+      border:none;
+      background:transparent;
+      text-align:center;
+      font-family:inherit;
+      font-size:14px;
+      font-weight:700;
+      padding:4px;
+      border-bottom:1px dashed #cbd5e1;
+    }
+    .editable-input:focus{
+      outline:none;
+      border-bottom-color:var(--accent);
+    }
+    .editable-textarea{
+      width:100%;
+      border:none;
+      background:transparent;
+      resize:vertical;
+      font-family:inherit;
+      font-size:14px;
+      font-weight:600;
+      text-align:center;
+      padding:4px;
+      white-space:pre-wrap;
+      word-wrap:break-word;
+      border-bottom:1px dashed #cbd5e1;
+      overflow:visible;
+      height:auto;
+      min-height:60px;
+    }
+    .editable-textarea:focus{
+      outline:none;
+      border-bottom-color:var(--accent);
+    }
+    .desc-cell textarea.editable-textarea{
+      min-height:100px;
+      height:auto;
+    }
+    .note-cell textarea.editable-textarea{
+      min-height:60px;
+      height:auto;
+      white-space: pre-wrap;
+    }
+    .grand-row td{
+      background: var(--accent-light) !important;
+      font-weight:800;
+      font-size:16px;
+      border-top:3px solid var(--accent);
+      padding:12px 8px;
+    }
+    #grandTotalBox{
+      font-weight:800;
+      color: var(--primary);
+      margin:0 8px;
+      font-size:1.2rem;
+    }
+    .resize-handle{
+      position:absolute;
+      top:0;
+      right:-4px;
+      width:8px;
+      height:100%;
+      cursor:col-resize;
+      background:rgba(0,0,0,0.08);
+      z-index:10;
+      transition:background 0.2s;
+    }
+    .resize-handle:hover{
+      background:var(--accent);
+    }
+    .quote-controls{
+      display:none;
+      margin-bottom:16px;
+      background:rgba(255,255,255,0.72);
+      backdrop-filter:blur(8px);
+    }
+    .quote-controls.active{
+      display:block;
+    }
+    .control-grid{
+      display:grid;
+      grid-template-columns: repeat(5,minmax(0,1fr));
+      gap:10px;
+    }
+    .col-control{
+      background:#f8fafc;
+      border:1px solid #dde7f4;
+      border-radius:18px;
+      padding:10px 12px;
+    }
+    .col-control label{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-weight:700;
+      color:var(--primary);
+      margin-bottom:8px;
+      font-size:13px;
+    }
+    .col-control input[type="range"]{
+      width:100%;
+      cursor:pointer;
+    }
+    .fullpage-bar{
+      display:none;
+      margin-bottom:12px;
+    }
+    body.quote-only-mode .fullpage-bar{
+      display:flex;
+      justify-content:flex-start;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.35);
+      z-index:1000;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+    .modal-content{
+      background:#fff;
+      border-radius:48px;
+      box-shadow:var(--shadow-lg);
+      width:min(700px, 100%);
+      max-height:80vh;
+      overflow:auto;
+      padding:18px;
+    }
+    .modal-content h3{
+      margin-top:0;
+      color:var(--primary);
+    }
+    .modal-content ul{
+      list-style:none;
+      padding:0;
+      margin:0 0 16px;
+    }
+    .modal-content li{
+      padding:12px;
+      border-radius:16px;
+      cursor:pointer;
+      border:1px solid #e5e7eb;
+      margin-bottom:8px;
+      transition:.2s;
+    }
+    .modal-content li:hover{
+      background:var(--primary-soft);
+    }
+    .pdf-result-item {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .pdf-result-item strong {
+      color: var(--primary);
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 8px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    body.quote-only-mode .builder-panel,
+    body.quote-only-mode .customer-panel,
+    body.quote-only-mode .top-main-panel,
+    body.quote-only-mode #savedQuotesView,
+    body.quote-only-mode .admin-wrap{
+      display:none !important;
+    }
+    .quick-code-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--primary-soft);
+      padding: 12px 14px;
+      border-radius: 30px;
+      margin-bottom: 12px;
+    }
+    .quick-code-area .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .quick-code-area textarea {
+      flex: 1;
+      min-width: 200px;
+      min-height: 60px;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 12px;
+      font-family: 'Cairo', sans-serif;
+      background: white;
+      resize: vertical;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .quick-code-area .btn {
+      font-size: 0.8rem;
+      padding: 6px 18px;
+      align-self: flex-start;
+    }
+    .quick-code-area .hint {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+    .custom-image-upload {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .custom-image-upload .btn {
+      font-size: 0.7rem;
+      padding: 4px 12px;
+    }
+    .item-card .field .preview-box {
+      min-height: 40px;
+      max-height: 60px;
+    }
+    .formula-editor {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .formula-editor textarea {
+      width: 100%;
+      min-height: 120px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 10px;
+      background: #fff;
+    }
+    .formula-list-item {
+      background: #fff;
+      border-radius: 20px;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .formula-list-item .info {
+      flex: 1;
+      min-width: 150px;
+    }
+    .formula-list-item .info strong {
+      color: var(--primary);
+    }
+    @media print {
+      body { background: #fff; margin: 0; padding: 0; }
+      .app { margin: 0; padding: 0; }
+      .no-print { display: none !important; }
+      .quotation-page {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        page-break-before: avoid;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .quote-sheet { padding: 0; margin: 0; }
+      .quotation-table {
+        page-break-inside: avoid;
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .quotation-table th,
+      .quotation-table td {
+        font-size: 12px;
+        padding: 6px 4px;
+        word-break: break-word;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+      .quotation-table thead { display: none; }
+      .quotation-table tfoot { display: none; }
+      .print-grand-total {
+        display: block !important;
+        margin-top: 20px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: bold;
+        border-top: 2px solid #000;
+        padding-top: 10px;
+        page-break-before: avoid;
+        break-inside: avoid;
+      }
+      .quotation-table tbody .print-header-row {
+        display: table-row;
+        background: var(--blue);
+        color: #fff;
+      }
+      .quotation-table tbody .print-header-row th {
+        background: var(--blue);
+        color: #fff;
+        font-weight: bold;
+        padding: 8px 4px;
+      }
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .desc-cell textarea.editable-textarea,
+      .note-cell textarea.editable-textarea {
+        resize: none !important;
+        overflow: visible !important;
+        height: auto !important;
+        min-height: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        padding: 4px !important;
+      }
+      .desc-cell, .note-cell {
+        white-space: normal !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+      }
+      .quote-header, .quotation-table, .print-grand-total {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+      .style-cell { height: auto !important; }
+      .style-img { max-width: 100% !important; height: auto !important; }
+      .edit-image-btn, .placeholder-edit { display: none !important; }
+      #shippingCbmResult { display: none !important; }
+      #shippingCbmResultPrint { display: inline !important; }
+    }
+    .print-grand-total { display: none; }
+    textarea.editable-textarea { display: none !important; }
+    .print-text {
+      display: block !important;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow: visible !important;
+      height: auto !important;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 4px;
+      line-height: 1.5;
+    }
+    #shippingCbmResultPrint { display: none; }
+    @media (max-width:1200px){
+      #itemRows .grid-6{ grid-template-columns:repeat(4,1fr); }
+      .item-card{ min-height:450px; }
+      .control-grid{ grid-template-columns: repeat(4,minmax(0,1fr)); }
+    }
+    @media (max-width:900px){
+      #itemRows .grid-6{ grid-template-columns:repeat(3,1fr); }
+      .item-card{ min-height:480px; }
+      .control-grid{ grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width:768px){
+      .quotation-table{ display:block; overflow-x:auto; white-space:nowrap; }
+      .quotation-table th, .quotation-table td{ white-space:normal; }
+      .grid-4{ grid-template-columns:1fr; }
+      .saved-quotes-list{ grid-template-columns:1fr; }
+      .topbar{ flex-direction:column; align-items:stretch; }
+      .actions{ justify-content:center; }
+      .brand h1{ font-size:2rem; }
+      .panel{ padding:16px; }
+      .btn{ padding:8px 14px; font-size:0.8rem; }
+      .quote-header{ grid-template-columns:1fr; gap:10px; text-align:center; }
+      .quote-header .left, .quote-header .center, .quote-header .right{ text-align:center; }
+      .control-grid{ grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .quote-company{ font-size:1.5rem; }
+    }
+    @media (max-width:600px){
+      #itemRows .grid-6{ grid-template-columns:repeat(2,1fr); }
+      .item-card{ min-height:500px; }
+    }
+    @media (max-width:480px){
+      .control-grid{ grid-template-columns:1fr; }
+    }
+    @media (max-width:400px){
+      #itemRows .grid-6{ grid-template-columns:1fr; }
+      .item-card{ min-height:auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- الشريط العلوي -->
+  <div class="panel no-print top-main-panel" style="background: rgba(255,255,255,0.7); backdrop-filter: blur(10px);">
+    <div class="topbar">
+      <div class="brand">
+        <h1><i class="fas fa-wave-square" style="margin-left: 10px;"></i>Blue Wave Service</h1>
+        <p><i class="fas fa-gem" style="margin-left: 5px; color: var(--accent);"></i> نظام الكوتيشنات المتقدم - حفظ فوري في IndexedDB</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="showPublic()"><i class="fas fa-calculator"></i> الحاسبة</button>
+        <button class="btn btn-secondary" onclick="showSavedQuotes()"><i class="fas fa-save"></i> الكوتيشنات المحفوظة</button>
+        <button class="btn btn-warning" onclick="importFromPDF()"><i class="fas fa-file-pdf"></i> استيراد PDF</button>
+        <button class="btn btn-dark" onclick="promptAdminPassword()"><i class="fas fa-crown"></i> لوحة الأدمن</button>
+        <button class="btn btn-outline" onclick="exportAllData()"><i class="fas fa-download"></i> تصدير الموقع كامل</button>
+        <button class="btn btn-outline" id="importDataBtn"><i class="fas fa-upload"></i> استيراد موقع كامل</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="publicView">
+    <!-- بيانات العميل -->
+    <div class="panel no-print customer-panel">
+      <div class="topbar">
+        <h2 class="section-title"><i class="fas fa-user-tie" style="margin-left: 12px;"></i>بيانات العميل</h2>
+        <div class="quick-actions">
+          <button class="btn btn-outline" onclick="showCustomerPicker()"><i class="fas fa-address-book"></i> اختيار عميل سابق</button>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="field"><label><i class="fas fa-user"></i> اسم العميل</label><input id="customerName" placeholder="أدخل اسم العميل" oninput="autoSaveCurrentState()" /></div>
+        <div class="field"><label><i class="fas fa-phone-alt"></i> رقم الهاتف</label><input id="customerPhone" placeholder="رقم الهاتف" oninput="autoSaveCurrentState()" /></div>
+        <div class="field"><label><i class="fas fa-map-marker-alt"></i> الموقع</label><input id="customerLocation" placeholder="الموقع" oninput="autoSaveCurrentState()" /></div>
+        <div class="field"><label><i class="fas fa-sticky-note"></i> ملاحظات عامة</label><input id="customerNotes" placeholder="ملاحظات" oninput="autoSaveCurrentState()" /></div>
+      </div>
+    </div>
+
+    <!-- عناصر البناء -->
+    <div class="panel no-print builder-panel">
+      <div class="topbar">
+        <h2 class="section-title"><i class="fas fa-window-maximize" style="margin-left: 12px;"></i>العناصر</h2>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="addItemRow()"><i class="fas fa-plus-circle"></i> إضافة نافذة</button>
+          <button class="btn btn-outline" onclick="showQuotePicker()"><i class="fas fa-copy"></i> إضافة من كوتيشن سابق</button>
+          <button class="btn btn-success" onclick="generateQuotation(false)"><i class="fas fa-file-invoice"></i> إنشاء الكوتيشن</button>
+          <button class="btn btn-secondary" onclick="clearBuilder()"><i class="fas fa-trash-alt"></i> تفريغ</button>
+        </div>
+      </div>
+
+      <!-- الكود السريع -->
+      <div class="quick-code-area">
+        <div class="row">
+          <i class="fas fa-code" style="color: var(--primary);"></i>
+          <textarea id="quickCodeInput" rows="3" placeholder="مثال:&#10;1+2.2+3.5+6&#10;2+1.8+2.4&#10;3+2.5+1.5+2" style="flex:1;"></textarea>
+          <button class="btn btn-primary" onclick="applyQuickCode()"><i class="fas fa-play"></i> تطبيق الكل</button>
+        </div>
+        <div class="hint"><i class="fas fa-info-circle"></i> كل سطر يمثل نافذة: رقم_المنتج+الطول+العرض+الكمية (الكمية اختيارية). اضغط Enter للانتقال لسطر جديد.</div>
+      </div>
+
+      <div class="note">
+        <i class="fas fa-lightbulb" style="margin-left: 10px; color: var(--accent);"></i>
+        <strong>ملاحظة:</strong> يتم الحساب وفقاً للمعادلة المحددة لكل منتج في لوحة الأدمن. يمكنك تعديل المعادلات وإضافة معادلات جديدة.
+      </div>
+      <div id="itemRows" style="margin-top:14px"></div>
+    </div>
+
+    <!-- التحكم في الأعمدة -->
+    <div class="panel no-print quote-controls" id="quoteControlsPanel">
+      <div class="topbar" style="margin-bottom:12px;">
+        <h2 class="section-title"><i class="fas fa-arrows-alt-h" style="margin-left: 12px;"></i>التحكم في عرض الأعمدة</h2>
+        <div class="actions">
+          <button class="btn btn-secondary" onclick="resetColumnWidths()"><i class="fas fa-undo"></i> إعادة المقاسات الافتراضية</button>
+        </div>
+      </div>
+      <div class="control-grid" id="columnControls"></div>
+    </div>
+
+    <!-- شريط ملء الشاشة -->
+    <div class="fullpage-bar no-print">
+      <button class="btn btn-secondary" onclick="exitQuoteOnlyMode()"><i class="fas fa-arrow-right"></i> رجوع</button>
+      <button class="btn btn-primary" onclick="preparePrintAndPrint()"><i class="fas fa-print"></i> طباعة / PDF</button>
+      <button class="btn btn-whatsapp" onclick="shareViaWhatsApp()"><i class="fab fa-whatsapp"></i> إرسال عبر واتساب</button>
+    </div>
+
+    <!-- عرض الكوتيشن -->
+    <div class="panel" id="quotationPanel" style="display:none">
+      <div class="topbar no-print">
+        <h2 class="section-title"><i class="fas fa-eye" style="margin-left: 12px;"></i>معاينة الكوتيشن</h2>
+        <div class="actions">
+          <button class="btn btn-success" onclick="saveCurrentQuote()"><i class="fas fa-save"></i> حفظ الكوتيشن</button>
+          <button class="btn btn-secondary" onclick="saveCurrentQuoteChanges()"><i class="fas fa-edit"></i> حفظ التعديلات</button>
+          <button class="btn btn-whatsapp" onclick="shareViaWhatsApp()"><i class="fab fa-whatsapp"></i> إرسال عبر واتساب</button>
+          <button class="btn btn-secondary" onclick="preparePrintAndPrint()"><i class="fas fa-print"></i> طباعة / PDF</button>
+          <button class="btn btn-outline" onclick="enterQuoteOnlyMode()"><i class="fas fa-expand"></i> كامل الصفحة</button>
+        </div>
+      </div>
+      <div class="quotation-page">
+        <div class="quote-sheet">
+          <div class="quote-header">
+            <div class="left" contenteditable="true" id="quoteHeaderLeft">OMAN - LIWA</div>
+            <div class="center">
+              <div class="quote-company-row">
+                <img id="quoteLogo" class="quote-logo" />
+                <div class="quote-company" contenteditable="true" id="quoteCompanyName">BLUE WAVE SERVICE</div>
+              </div>
+              <div class="quote-sr" contenteditable="true" id="quoteSerialLine">SR. NO. : Q-000001</div>
+              <div class="quote-customer" contenteditable="true" id="quoteCustomerBox">Customer Name</div>
+            </div>
+            <div class="right" contenteditable="true" id="quoteHeaderRight">TEL: 77 22 45 11 - 90 99 88 10</div>
+          </div>
+          <table class="quotation-table" id="quotationTable" dir="ltr">
+            <thead id="originalTableHead">
+              <tr>
+                <th class="col-no" data-col="no">NO</th>
+                <th class="col-h" data-col="h">H</th>
+                <th class="col-w" data-col="w">W</th>
+                <th class="col-m2" data-col="m2">m²</th>
+                <th class="col-q" data-col="q">Q</th>
+                <th class="col-style" data-col="style">STYLE</th>
+                <th class="col-price" data-col="price">PRICE</th>
+                <th class="col-total" data-col="total">TOTAL</th>
+                <th class="col-note" data-col="note">NOTE</th>
+                <th class="col-desc" data-col="desc">DESCRIPTION</th>
+              </tr>
+            </thead>
+            <tbody id="quotationBody"></tbody>
+            <tfoot>
+              <tr class="grand-row">
+                <td colspan="10">
+                  <div id="totalAreaDisplay" style="font-size:14px; margin-bottom:8px;">
+                    <i class="fas fa-chart-line"></i> إجمالي المساحة الكلية: <span id="totalAreaValue">0.00</span> م²
+                  </div>
+                  <div>
+                    <i class="fas fa-gem" style="margin-left: 10px;"></i>
+                    السعر شامل التوصيل والتركيب
+                    <span class="price-box" id="grandTotalBox">0</span>
+                    <span style="font-weight: normal;">ريال عماني</span>
+                  </div>
+                  <div id="shippingRow" style="margin-top: 8px; font-size:14px;">
+                    <i class="fas fa-truck"></i> الشحن: <span id="shippingAmount">0.00</span> CBM = 
+                    <input type="number" step="0.01" id="shippingCbmResult" value="0.00" style="width:90px; padding:4px; border-radius:20px; border:1px solid #ccc; text-align:center;" oninput="updateFinalTotalFromManualShipping()">
+                    <span id="shippingCbmResultPrint" class="print-text">0.00</span> ريال
+                  </div>
+                  <div id="discountRow" style="margin-top: 4px; font-size:14px; display: none;">
+                    <i class="fas fa-tag"></i> الخصم: <span id="discountAmount">0.00</span> ريال
+                  </div>
+                  <div id="finalTotalRow" style="margin-top: 8px; font-weight:800; font-size:16px; color:var(--primary);">
+                    <i class="fas fa-file-invoice-dollar"></i> المبلغ الإجمالي النهائي: <span id="finalTotalBox">0.00</span> ريال
+                  </div>
+                  <div style="margin-top: 12px;">
+                    <label style="font-size:13px;"><i class="fas fa-percent"></i> الخصم الإضافي (ريال): </label>
+                    <input type="number" step="0.01" id="discountInput" placeholder="اكتب قيمة الخصم" style="width:120px; padding:5px; border-radius:20px; border:1px solid #ccc;" oninput="updateDiscountAndTotals()">
+                  </div>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+          <div class="print-grand-total" id="printGrandTotal"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- قائمة الكوتيشنات المحفوظة -->
+    <div class="panel hidden" id="savedQuotesView">
+      <div class="topbar">
+        <h2 class="section-title"><i class="fas fa-archive" style="margin-left: 12px;"></i>الكوتيشنات المحفوظة</h2>
+        <button class="btn btn-secondary no-print" onclick="showPublic()"><i class="fas fa-arrow-right"></i> رجوع</button>
+      </div>
+      <div class="saved-quotes-list" id="savedQuotesList"></div>
+    </div>
+  </div>
+
+  <!-- لوحة الأدمن -->
+  <div class="admin-wrap" id="adminWrap">
+    <div id="adminContent">
+      <!-- إعدادات الشركة -->
+      <div class="panel">
+        <div class="topbar">
+          <h2 class="section-title" style="margin:0"><i class="fas fa-cog"></i> إعدادات الشركة</h2>
+          <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+        </div>
+        <div class="grid-4">
+          <div class="field"><label>اسم الشركة</label><input id="settingCompanyName" value="BLUE WAVE SERVICE" oninput="autoSaveSettings()" /></div>
+          <div class="field"><label>السطر الأيسر</label><input id="settingLeftText" oninput="autoSaveSettings()" /></div>
+          <div class="field"><label>السطر الأيمن</label><input id="settingRightText" oninput="autoSaveSettings()" /></div>
+          <div class="field"><label>بداية رقم الكوتيشن</label><input id="settingQuotePrefix" oninput="autoSaveSettings()" /></div>
+          <div class="field"><label>شعار الشركة</label><input type="file" id="settingLogoInput" accept="image/*" /></div>
+          <div class="field"><label>معاينة الشعار</label><div class="preview-box" id="settingLogoPreview">لا يوجد شعار</div></div>
+          <div class="field"><label>سعر الشحن للـ CBM (ريال)</label><input type="number" step="0.01" id="settingShippingRate" value="75" oninput="autoSaveSettings()" /></div>
+        </div>
+      </div>
+
+      <!-- إعدادات الحساب الأساسية -->
+      <div class="panel">
+        <div class="topbar">
+          <h2 class="section-title" style="margin:0"><i class="fas fa-calculator"></i> إعدادات الحساب الأساسية</h2>
+          <button class="btn btn-primary" onclick="saveCalculationSettings()"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label>معامل تحويل المساحة إلى CBM</label>
+            <input type="number" step="0.01" id="settingCbmFactor" value="0.13" oninput="autoSaveCalcSettings()" />
+          </div>
+          <div class="field">
+            <label>قيمة إضافة الفتحات (لكل حركة) - م² (افتراضي)</label>
+            <input type="number" step="0.01" id="settingOpeningFactor" value="0.6" oninput="autoSaveCalcSettings()" />
+          </div>
+          <div class="field">
+            <label>نسبة الخصم العامة (%)</label>
+            <input type="number" step="0.01" id="settingGeneralDiscount" value="0" oninput="autoSaveCalcSettings()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- إدارة المعادلات -->
+      <div class="panel">
+        <div class="topbar">
+          <h2 class="section-title" style="margin:0"><i class="fas fa-code"></i> إدارة المعادلات الحسابية</h2>
+          <button class="btn btn-primary" onclick="addNewFormula()"><i class="fas fa-plus"></i> إضافة معادلة</button>
+          <button class="btn btn-success" onclick="saveAllFormulas()"><i class="fas fa-save"></i> حفظ المعادلات</button>
+        </div>
+        <div id="formulasList"></div>
+      </div>
+
+      <!-- أسعار الشبك -->
+      <div class="panel">
+        <div class="topbar">
+          <h2 class="section-title" style="margin:0"><i class="fas fa-network-wired"></i> أسعار الشبك</h2>
+          <button class="btn btn-primary" onclick="saveMeshes()"><i class="fas fa-save"></i> حفظ أسعار الشبك</button>
+        </div>
+        <div class="grid-4" id="meshAdminGrid"></div>
+      </div>
+
+      <!-- إدارة المنتجات -->
+      <div class="panel">
+        <div class="topbar">
+          <h2 class="section-title" style="margin:0"><i class="fas fa-box"></i> إضافة / تعديل منتج</h2>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="saveProduct()"><i class="fas fa-save"></i> حفظ المنتج</button>
+            <button class="btn btn-secondary" onclick="resetProductForm()"><i class="fas fa-undo"></i> تفريغ</button>
+          </div>
+        </div>
+        <input type="hidden" id="productEditId" />
+        <div class="grid-4">
+          <div class="field"><label>الكود</label><input id="productCode" oninput="autoSaveProductTemp()" /></div>
+          <div class="field"><label>اسم المنتج</label><input id="productName" oninput="autoSaveProductTemp()" /></div>
+          <div class="field">
+            <label>المعادلة الحسابية</label>
+            <select id="productFormulaId" onchange="autoSaveProductTemp()"></select>
+          </div>
+          <div class="field">
+            <label>نشط</label>
+            <select id="productActive" onchange="autoSaveProductTemp()">
+              <option value="1">نعم</option>
+              <option value="0">لا</option>
+            </select>
+          </div>
+          <div class="field"><label>سعر المتر</label><input type="text" inputmode="decimal" id="productPriceM2" placeholder="مثال: 49.50" oninput="autoSaveProductTemp()" /></div>
+          <div class="field"><label>سعر الفتحة</label><input type="text" inputmode="decimal" id="productOpeningPrice" placeholder="مثال: 39.00" oninput="autoSaveProductTemp()" /></div>
+          <div class="field"><label>صورة المنتج</label><input type="file" id="productImageInput" accept="image/*" /></div>
+          <div class="field"><label>معاينة الصورة</label><div class="preview-box" id="productImagePreview">لا توجد صورة</div></div>
+        </div>
+        <div class="field" style="margin-top:12px"><label>الوصف الثابت للمنتج</label><textarea id="productDescription" oninput="autoSaveProductTemp()"></textarea></div>
+      </div>
+
+      <!-- جدول المنتجات -->
+      <div class="panel">
+        <h2 class="section-title"><i class="fas fa-table"></i> المنتجات</h2>
+        <table style="width:100%">
+          <thead><tr><th>#</th><th>الكود</th><th>الاسم</th><th>المعادلة</th><th>سعر المتر</th><th>سعر الفتحة</th><th>نشط</th><th>تعديل</th><th>حذف</th></tr></thead>
+          <tbody id="productsAdminTable"></tbody>
+        </table>
+      </div>
+
+      <!-- جدول الكوتيشنات -->
+      <div class="panel">
+        <h2 class="section-title"><i class="fas fa-file-invoice"></i> الكوتيشنات المحفوظة</h2>
+        <table style="width:100%">
+          <thead><tr><th>الرقم</th><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>التاريخ</th><th>فتح</th><th>حذف</th></tr></thead>
+          <tbody id="quotesAdminTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- النوافذ المنبثقة -->
+<div id="customerPickerModal" class="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-content"><h3><i class="fas fa-user-check"></i> اختر عميلاً سابقاً</h3><ul id="customerList"></ul><button class="btn btn-secondary" onclick="closeModal()"><i class="fas fa-times"></i> إلغاء</button></div>
+</div>
+<div id="quotePickerModal" class="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-content"><h3><i class="fas fa-copy"></i> اختر كوتيشن سابق لإضافة عناصره</h3><ul id="quoteList"></ul><button class="btn btn-secondary" onclick="closeModal()"><i class="fas fa-times"></i> إلغاء</button></div>
+</div>
+<div id="pdfResultModal" class="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-content"><h3><i class="fas fa-file-pdf"></i> البيانات المستخرجة من PDF</h3><div id="pdfResultContent"></div><div style="display:flex;gap:10px;margin-top:16px;"><button class="btn btn-primary" onclick="applyPdfData()"><i class="fas fa-check"></i> إضافة جميع العناصر</button><button class="btn btn-secondary" onclick="closeModal()"><i class="fas fa-times"></i> إلغاء</button></div></div>
+</div>
+<input type="file" id="hiddenImageUpload" accept="image/*" style="display:none" />
+
+<script>
+// ============================================================
+// 1. إدارة التخزين باستخدام IndexedDB
+// ============================================================
+class DBManager {
+  constructor() {
+    this.dbName = 'BlueWaveDB';
+    this.storeName = 'dataStore';
+    this.db = null;
+    this.cache = new Map();
+    this.ready = this.init();
+  }
+
+  init() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(this.dbName, 1);
+      request.onupgradeneeded = (ev) => {
+        const db = ev.target.result;
+        if (!db.objectStoreNames.contains(this.storeName)) {
+          db.createObjectStore(this.storeName, { keyPath: 'key' });
+        }
+      };
+      request.onsuccess = (ev) => {
+        this.db = ev.target.result;
+        resolve();
+      };
+      request.onerror = (ev) => {
+        console.error('IndexedDB error:', ev.target.error);
+        reject(ev.target.error);
+      };
+    });
+  }
+
+  async _ensureReady() {
+    if (!this.db) await this.ready;
+  }
+
+  async get(key, fallback = null) {
+    await this._ensureReady();
+    if (this.cache.has(key)) return this.cache.get(key);
+    return new Promise((resolve) => {
+      const tx = this.db.transaction(this.storeName, 'readonly');
+      const store = tx.objectStore(this.storeName);
+      const request = store.get(key);
+      request.onsuccess = () => {
+        const result = request.result ? request.result.value : fallback;
+        this.cache.set(key, result);
+        resolve(result);
+      };
+      request.onerror = () => resolve(fallback);
+    });
+  }
+
+  async set(key, value) {
+    await this._ensureReady();
+    this.cache.set(key, value);
+    return new Promise((resolve, reject) => {
+      const tx = this.db.transaction(this.storeName, 'readwrite');
+      const store = tx.objectStore(this.storeName);
+      const request = store.put({ key, value });
+      request.onsuccess = () => resolve(true);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async getAllKeys() {
+    await this._ensureReady();
+    return new Promise((resolve) => {
+      const tx = this.db.transaction(this.storeName, 'readonly');
+      const store = tx.objectStore(this.storeName);
+      const request = store.getAllKeys();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => resolve([]);
+    });
+  }
+
+  async clear() {
+    await this._ensureReady();
+    this.cache.clear();
+    return new Promise((resolve, reject) => {
+      const tx = this.db.transaction(this.storeName, 'readwrite');
+      const store = tx.objectStore(this.storeName);
+      const request = store.clear();
+      request.onsuccess = () => resolve(true);
+      request.onerror = () => reject(request.error);
+    });
+  }
+}
+
+const db = new DBManager();
+
+async function getData(key, fallback) {
+  try {
+    return await db.get(key, fallback);
+  } catch(e) {
+    console.warn('getData error:', e);
+    return fallback;
+  }
+}
+
+async function setData(key, value) {
+  try {
+    await db.set(key, value);
+    return true;
+  } catch(e) {
+    console.error('setData error:', e);
+    alert('فشل حفظ البيانات في IndexedDB. تأكد من توفر مساحة تخزين كافية.');
+    return false;
+  }
+}
+
+// ============================================================
+// 2. الإعدادات الافتراضية
+// ============================================================
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const defaultSettings = {
+  companyName: "BLUE WAVE SERVICE",
+  leftText: "OMAN - LIWA",
+  rightText: "TEL: 77 22 45 11 - 90 99 88 10",
+  quotePrefix: "Q",
+  logo: "",
+  shippingRatePerCbm: 75,
+  cbmFactor: 0.13,
+  openingFactor: 0.6,
+  generalDiscount: 0,
+  formulas: [
+    {
+      id: "formula_normal",
+      name: "normal (مع فتحات وحركات)",
+      description: "المعادلة الافتراضية للمنتجات العادية",
+      code: `const w = parseNumber(row.width);
+const h = parseNumber(row.height);
+const qty = row.qty || 1;
+const baseArea = w * h;
+let finalArea = baseArea;
+let linePrice = 0;
+let note = row.note || "";
+let openings = row.openings || [];
+let totalMoves = 0;
+let totalMeshPrice = 0;
+openings.forEach(op => {
+  totalMoves += op.moves || 0;
+  totalMeshPrice += getMeshPrice(op.meshKey || "none");
+});
+finalArea = baseArea + (totalMoves * openingFactor);
+const openingCost = openings.length * Number(product.openingPrice);
+linePrice = (finalArea * Number(product.pricePerM2)) + openingCost + totalMeshPrice;
+const generalDiscount = settings.generalDiscount || 0;
+if (generalDiscount > 0) {
+  linePrice = linePrice * (1 - generalDiscount / 100);
+}
+if (!note) {
+  let parts = [];
+  openings.forEach((op, idx) => {
+    const moves = op.moves || 1;
+    let meshLabel = "";
+    switch(op.meshKey) {
+      case "none": meshLabel = "No net"; break;
+      case "fixed": meshLabel = "Fixed net"; break;
+      case "sliding": meshLabel = "Sliding net"; break;
+      case "folding": meshLabel = "Folding net"; break;
+      case "door": meshLabel = "Door net"; break;
+      default: meshLabel = "No net";
+    }
+    parts.push(\`Opening \${idx+1}:\`);
+    parts.push(\`  \${moves} move(s)\`);
+    parts.push(\`  \${meshLabel}\`);
+  });
+  note = parts.join('\\n');
+}
+const total = linePrice * qty;
+return { finalArea, linePrice, note, total, description: product.description || "", baseArea };`
+    },
+    {
+      id: "formula_sliding",
+      name: "sliding (حساب مباشر مع شبك)",
+      description: "المعادلة الافتراضية لمنتجات السلايد",
+      code: `const w = parseNumber(row.width);
+const h = parseNumber(row.height);
+const qty = row.qty || 1;
+const baseArea = w * h;
+let finalArea = baseArea;
+let linePrice = 0;
+let note = row.note || "";
+let meshPrice = 0;
+if (row.slidingMeshKey && row.slidingMeshKey !== "none") {
+  meshPrice = getMeshPrice(row.slidingMeshKey) * (baseArea / 2);
+}
+linePrice = baseArea * Number(product.pricePerM2) + meshPrice;
+if (!note) note = "SLIDING" + (row.slidingMeshKey !== "none" ? " WITH MESH" : " WITHOUT MESH");
+const generalDiscount = settings.generalDiscount || 0;
+if (generalDiscount > 0) {
+  linePrice = linePrice * (1 - generalDiscount / 100);
+}
+const total = linePrice * qty;
+return { finalArea, linePrice, note, total, description: product.description || "", baseArea };`
+    },
+    {
+      id: "formula_curtain",
+      name: "curtain (حساب مباشر)",
+      description: "المعادلة الافتراضية لمنتجات الستائر",
+      code: `const w = parseNumber(row.width);
+const h = parseNumber(row.height);
+const qty = row.qty || 1;
+const baseArea = w * h;
+let finalArea = baseArea;
+let linePrice = 0;
+let note = row.note || "";
+linePrice = baseArea * Number(product.pricePerM2);
+if (!note) note = "CURTAIN WALL";
+const generalDiscount = settings.generalDiscount || 0;
+if (generalDiscount > 0) {
+  linePrice = linePrice * (1 - generalDiscount / 100);
+}
+const total = linePrice * qty;
+return { finalArea, linePrice, note, total, description: product.description || "", baseArea };`
+    }
+  ]
+};
+
+const defaultProducts = [
+  { id: 1, code: "TB-01", name: "DF.DG", formulaId: "formula_normal", pricePerM2: 49, openingPrice: 39, description: "DOUBLE GLASS\nDOUBLE FRAME\nALUMINUM\nTHERMAL BREAK", image: "", isActive: 1 },
+  { id: 2, code: "TB-02", name: "NEW THERMAL BRAKE TYPE", formulaId: "formula_normal", pricePerM2: 45, openingPrice: 39, description: "NEW THERMAL BREAK", image: "", isActive: 1 },
+  { id: 3, code: "SF-01", name: "SF.DG", formulaId: "formula_normal", pricePerM2: 44, openingPrice: 20, description: "SINGLE FRAME DOUBLE GLASS", image: "", isActive: 1 },
+  { id: 4, code: "SF-02", name: "SF.SG", formulaId: "formula_normal", pricePerM2: 40, openingPrice: 10, description: "SINGLE FRAME SINGLE GLASS", image: "", isActive: 1 },
+  { id: 5, code: "CW-01", name: "C.W-NEW HIDDEN", formulaId: "formula_curtain", pricePerM2: 64, openingPrice: 37, description: "CURTAIN WALL NEW HIDDEN", image: "", isActive: 1 },
+  { id: 6, code: "CW-02", name: "C.W-NEW (NOT HIDDEN)", formulaId: "formula_curtain", pricePerM2: 62, openingPrice: 37, description: "CURTAIN WALL NEW", image: "", isActive: 1 },
+  { id: 7, code: "CW-03", name: "C.W-OLD HIDDEN", formulaId: "formula_curtain", pricePerM2: 59, openingPrice: 37, description: "CURTAIN WALL OLD HIDDEN", image: "", isActive: 1 },
+  { id: 8, code: "CW-04", name: "C.W-OLD (NOT HIDDEN)", formulaId: "formula_curtain", pricePerM2: 56, openingPrice: 37, description: "CURTAIN WALL OLD", image: "", isActive: 1 },
+  { id: 9, code: "SL-01", name: "SLIDING WINDOW", formulaId: "formula_sliding", pricePerM2: 40, openingPrice: 0, description: "ALUMINUM SLIDING WINDOW", image: "", isActive: 1 }
+];
+
+const defaultMeshes = [
+  { key: "none", label: "No net", price: 0 },
+  { key: "fixed", label: "Fixed net", price: 7 },
+  { key: "sliding", label: "Sliding net", price: 10 },
+  { key: "folding", label: "Folding net", price: 14 },
+  { key: "door", label: "Door net", price: 34 }
+];
+
+const defaultColumnWidths = {
+  no: 6, h: 7, w: 7, m2: 8, q: 5, style: 18, price: 9, total: 9, note: 15, desc: 16
+};
+
+const columnLabels = {
+  no: "NO", h: "H", w: "W", m2: "m²", q: "Q", style: "STYLE", price: "PRICE", total: "TOTAL", note: "NOTE", desc: "DESC"
+};
+
+// ============================================================
+// 3. تحميل البيانات والتهيئة
+// ============================================================
+let settings = null;
+let products = null;
+let meshes = null;
+let quotes = [];
+let builderItems = [];
+let editingImage = "";
+let editingLogo = "";
+let tempProductData = null;
+let currentColumnWidths = null;
+let currentDiscount = 0;
+let manualShippingOverride = null;
+let pdfExtractedData = null;
+let currentQuoteId = null;
+let dataLoaded = false;
+
+async function loadAllData() {
+  settings = await getData("cg_settings", defaultSettings);
+  products = await getData("cg_products", defaultProducts);
+  meshes = await getData("cg_meshes", defaultMeshes);
+  quotes = await getData("cg_quotes", []);
+  currentColumnWidths = await getData("cg_column_widths", { ...defaultColumnWidths });
+  const state = await getData("cg_current_state", null);
+  if (state) {
+    if (state.customer) {
+      document.getElementById("customerName").value = state.customer.name || "";
+      document.getElementById("customerPhone").value = state.customer.phone || "";
+      document.getElementById("customerLocation").value = state.customer.location || "";
+      document.getElementById("customerNotes").value = state.customer.notes || "";
+    }
+    if (state.builderItems && Array.isArray(state.builderItems)) {
+      builderItems = state.builderItems;
+    }
+  }
+  dataLoaded = true;
+  applyColumnWidths(currentColumnWidths);
+  renderAllRows();
+  renderSavedQuotes();
+  if (!builderItems.length) {
+    addItemRow();
+  }
+}
+
+// ============================================================
+// 4. دوال مساعدة عامة
+// ============================================================
+function money(n) {
+  let val = Number(n || 0);
+  return parseFloat(val.toFixed(2)).toString();
+}
+
+function parseNumber(value) {
+  if (value === undefined || value === null || value === '') return 0;
+  let str = String(value).trim().replace(/\s/g, '');
+  str = str.replace(/,/g, '.');
+  let num = parseFloat(str);
+  return isNaN(num) ? 0 : num;
+}
+
+function uid() {
+  return Date.now() + Math.floor(Math.random() * 10000);
+}
+
+function nextQuoteNo() {
+  const prefix = settings.quotePrefix || "Q";
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const count = quotes.length + 1;
+  return `${prefix}-${y}${m}${d}-${String(count).padStart(4, "0")}`;
+}
+
+function escapeAttr(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function escapeJs(str) {
+  return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, "\\n").replace(/\r/g, "");
+}
+
+function getProductById(id) { return products.find(p => p.id == id); }
+
+function getMeshPrice(key) {
+  const m = meshes.find(x => x.key === key);
+  return m ? Number(m.price) : 0;
+}
+
+function activeProducts() { return products.filter(p => p.isActive); }
+
+// ============================================================
+// 5. دوال الحساب باستخدام المعادلات
+// ============================================================
+function calcItem(row) {
+  const product = getProductById(row.productId);
+  if (!product) {
+    return { baseArea: 0, finalArea: 0, linePrice: 0, total: 0, note: "", description: "", product };
+  }
+
+  let formula = settings.formulas.find(f => f.id === product.formulaId);
+  if (!formula) {
+    formula = settings.formulas[0] || defaultSettings.formulas[0];
+  }
+
+  const openingFactor = settings.openingFactor || 0.6;
+  const context = {
+    product,
+    row,
+    meshes,
+    settings,
+    openingFactor,
+    parseNumber,
+    getMeshPrice,
+    money
+  };
+
+  try {
+    const fn = new Function('context', `
+      const { product, row, meshes, settings, openingFactor, parseNumber, getMeshPrice, money } = context;
+      ${formula.code}
+      return { finalArea, linePrice, note, total, description, baseArea };
+    `);
+    const result = fn(context);
+    return { ...result, product };
+  } catch(e) {
+    console.error('خطأ في تنفيذ المعادلة:', e);
+    const w = parseNumber(row.width);
+    const h = parseNumber(row.height);
+    const qty = row.qty || 1;
+    const baseArea = w * h;
+    const linePrice = baseArea * Number(product.pricePerM2);
+    const total = linePrice * qty;
+    return { baseArea, finalArea: baseArea, linePrice, total, note: 'خطأ في المعادلة', description: product.description || "", product };
+  }
+}
+
+// ============================================================
+// 6. دوال واجهة المستخدم الأساسية
+// ============================================================
+function showPublic() {
+  document.body.classList.remove("quote-only-mode");
+  document.getElementById("publicView").classList.remove("hidden");
+  document.getElementById("savedQuotesView").classList.add("hidden");
+  document.getElementById("adminWrap").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showSavedQuotes() {
+  document.body.classList.remove("quote-only-mode");
+  renderSavedQuotes();
+  document.getElementById("savedQuotesView").classList.remove("hidden");
+  document.getElementById("publicView").classList.remove("hidden");
+  document.getElementById("adminWrap").style.display = "none";
+  document.getElementById("quotationPanel").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function promptAdminPassword() {
+  const password = prompt("الرجاء إدخال رمز الدخول للوحة الأدمن:");
+  if (password === "22002266") {
+    showAdmin();
+  } else if (password !== null) {
+    alert("رمز الدخول غير صحيح");
+  }
+}
+
+function showAdmin() {
+  document.body.classList.remove("quote-only-mode");
+  document.getElementById("publicView").classList.add("hidden");
+  document.getElementById("adminWrap").style.display = "block";
+  document.getElementById("adminContent").classList.remove("hidden");
+  loadAdmin();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function enterQuoteOnlyMode() {
+  if (document.getElementById("quotationPanel").style.display === "none") return;
+  document.body.classList.add("quote-only-mode");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function exitQuoteOnlyMode() {
+  document.body.classList.remove("quote-only-mode");
+  window.scrollTo({ top: document.getElementById("quotationPanel").offsetTop - 20, behavior: "smooth" });
+}
+
+function closeModal() {
+  document.getElementById("customerPickerModal").style.display = 'none';
+  document.getElementById("quotePickerModal").style.display = 'none';
+  document.getElementById("pdfResultModal").style.display = 'none';
+}
+
+// ============================================================
+// 7. دوال الأدمن
+// ============================================================
+function loadAdmin() {
+  document.getElementById("settingCompanyName").value = settings.companyName || "";
+  document.getElementById("settingLeftText").value = settings.leftText || "";
+  document.getElementById("settingRightText").value = settings.rightText || "";
+  document.getElementById("settingQuotePrefix").value = settings.quotePrefix || "Q";
+  document.getElementById("settingShippingRate").value = settings.shippingRatePerCbm ?? 75;
+  document.getElementById("settingCbmFactor").value = settings.cbmFactor ?? 0.13;
+  document.getElementById("settingOpeningFactor").value = settings.openingFactor ?? 0.6;
+  document.getElementById("settingGeneralDiscount").value = settings.generalDiscount ?? 0;
+  document.getElementById("settingLogoPreview").innerHTML = settings.logo
+    ? `<img src="${settings.logo}" style="width:100%;height:100%;object-fit:contain">`
+    : "لا يوجد شعار";
+  editingLogo = settings.logo || "";
+  renderMeshAdmin();
+  renderProductsAdmin();
+  renderQuotesAdmin();
+  resetProductForm();
+  loadTempProduct();
+  updateProductFormulaSelect();
+  renderFormulas();
+}
+
+document.getElementById("settingLogoInput").addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    editingLogo = e.target.result;
+    document.getElementById("settingLogoPreview").innerHTML = `<img src="${editingLogo}" style="width:100%;height:100%;object-fit:contain">`;
+    autoSaveSettings();
+  };
+  reader.readAsDataURL(file);
+});
+
+async function saveSettings() {
+  settings.companyName = document.getElementById("settingCompanyName").value.trim();
+  settings.leftText = document.getElementById("settingLeftText").value.trim();
+  settings.rightText = document.getElementById("settingRightText").value.trim();
+  settings.quotePrefix = document.getElementById("settingQuotePrefix").value.trim() || "Q";
+  let shippingRate = parseFloat(document.getElementById("settingShippingRate").value);
+  settings.shippingRatePerCbm = isNaN(shippingRate) ? 75 : shippingRate;
+  settings.logo = editingLogo || "";
+  await setData("cg_settings", settings);
+  alert("تم حفظ الإعدادات");
+  if (document.getElementById("quotationPanel").style.display !== "none") {
+    updateDiscountAndTotals();
+  }
+}
+
+async function autoSaveSettings() {
+  settings.companyName = document.getElementById("settingCompanyName").value.trim();
+  settings.leftText = document.getElementById("settingLeftText").value.trim();
+  settings.rightText = document.getElementById("settingRightText").value.trim();
+  settings.quotePrefix = document.getElementById("settingQuotePrefix").value.trim() || "Q";
+  let shippingRate = parseFloat(document.getElementById("settingShippingRate").value);
+  settings.shippingRatePerCbm = isNaN(shippingRate) ? 75 : shippingRate;
+  await setData("cg_settings", settings);
+  if (document.getElementById("quotationPanel").style.display !== "none") {
+    updateDiscountAndTotals();
+  }
+}
+
+async function autoSaveCalcSettings() {
+  settings.cbmFactor = parseFloat(document.getElementById("settingCbmFactor").value) || 0.13;
+  settings.openingFactor = parseFloat(document.getElementById("settingOpeningFactor").value) || 0.6;
+  settings.generalDiscount = parseFloat(document.getElementById("settingGeneralDiscount").value) || 0;
+  await setData("cg_settings", settings);
+  if (document.getElementById("quotationPanel").style.display !== "none") {
+    updateDiscountAndTotals();
+  }
+}
+
+async function saveCalculationSettings() {
+  settings.cbmFactor = parseFloat(document.getElementById("settingCbmFactor").value) || 0.13;
+  settings.openingFactor = parseFloat(document.getElementById("settingOpeningFactor").value) || 0.6;
+  settings.generalDiscount = parseFloat(document.getElementById("settingGeneralDiscount").value) || 0;
+  await setData("cg_settings", settings);
+  alert("تم حفظ إعدادات الحساب");
+  if (document.getElementById("quotationPanel").style.display !== "none") {
+    updateDiscountAndTotals();
+  }
+}
+
+function renderMeshAdmin() {
+  const wrap = document.getElementById("meshAdminGrid");
+  wrap.innerHTML = "";
+  meshes.forEach((m, idx) => {
+    wrap.insertAdjacentHTML("beforeend", `
+      <div class="field">
+        <label>${m.label}</label>
+        <input type="number" step="0.01" id="mesh_price_${idx}" value="${m.price}" oninput="autoSaveMeshPrice(${idx})">
+      </div>
+    `);
+  });
+}
+
+async function autoSaveMeshPrice(idx) {
+  meshes[idx].price = Number(document.getElementById(`mesh_price_${idx}`).value || 0);
+  await setData("cg_meshes", meshes);
+}
+
+async function saveMeshes() {
+  meshes = meshes.map((m, idx) => ({
+    ...m,
+    price: Number(document.getElementById(`mesh_price_${idx}`).value || 0)
+  }));
+  await setData("cg_meshes", meshes);
+  alert("تم حفظ أسعار الشبك");
+  renderAllRows();
+}
+
+function resetProductForm() {
+  document.getElementById("productEditId").value = "";
+  document.getElementById("productCode").value = "";
+  document.getElementById("productName").value = "";
+  document.getElementById("productFormulaId").value = "";
+  document.getElementById("productActive").value = "1";
+  document.getElementById("productPriceM2").value = "";
+  document.getElementById("productOpeningPrice").value = "";
+  document.getElementById("productDescription").value = "";
+  document.getElementById("productImageInput").value = "";
+  document.getElementById("productImagePreview").innerHTML = "لا توجد صورة";
+  editingImage = "";
+}
+
+async function autoSaveProductTemp() {
+  tempProductData = {
+    code: document.getElementById("productCode").value,
+    name: document.getElementById("productName").value,
+    formulaId: document.getElementById("productFormulaId").value,
+    isActive: document.getElementById("productActive").value,
+    pricePerM2: document.getElementById("productPriceM2").value,
+    openingPrice: document.getElementById("productOpeningPrice").value,
+    description: document.getElementById("productDescription").value,
+    image: editingImage
+  };
+  await setData("temp_product", tempProductData);
+}
+
+async function loadTempProduct() {
+  const temp = await getData("temp_product", null);
+  if (temp) {
+    try {
+      document.getElementById("productCode").value = temp.code || "";
+      document.getElementById("productName").value = temp.name || "";
+      document.getElementById("productFormulaId").value = temp.formulaId || "";
+      document.getElementById("productActive").value = temp.isActive || "1";
+      document.getElementById("productPriceM2").value = temp.pricePerM2 || "";
+      document.getElementById("productOpeningPrice").value = temp.openingPrice || "";
+      document.getElementById("productDescription").value = temp.description || "";
+      if (temp.image) {
+        editingImage = temp.image;
+        document.getElementById("productImagePreview").innerHTML = `<img src="${editingImage}" style="width:100%;height:100%;object-fit:contain">`;
+      }
+    } catch(e) {}
+  }
+}
+
+document.getElementById("productImageInput").addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    editingImage = e.target.result;
+    document.getElementById("productImagePreview").innerHTML = `<img src="${editingImage}" style="width:100%;height:100%;object-fit:contain">`;
+    autoSaveProductTemp();
+  };
+  reader.readAsDataURL(file);
+});
+
+async function saveProduct() {
+  const editId = document.getElementById("productEditId").value;
+  const payload = {
+    id: editId ? Number(editId) : uid(),
+    code: document.getElementById("productCode").value.trim(),
+    name: document.getElementById("productName").value.trim(),
+    formulaId: document.getElementById("productFormulaId").value,
+    isActive: Number(document.getElementById("productActive").value),
+    pricePerM2: parseNumber(document.getElementById("productPriceM2").value),
+    openingPrice: parseNumber(document.getElementById("productOpeningPrice").value),
+    description: document.getElementById("productDescription").value.trim(),
+    image: editingImage || ""
+  };
+
+  if (!payload.code || !payload.name) {
+    alert("أدخل الكود والاسم");
+    return;
+  }
+
+  const existingIndex = products.findIndex(p => p.id === payload.id);
+  if (existingIndex >= 0) {
+    if (!payload.image) payload.image = products[existingIndex].image || "";
+    products[existingIndex] = payload;
+  } else {
+    products.push(payload);
+  }
+
+  await setData("cg_products", products);
+  renderProductsAdmin();
+  renderAllRows();
+  resetProductForm();
+  alert("تم حفظ المنتج");
+}
+
+function renderProductsAdmin() {
+  const tbody = document.getElementById("productsAdminTable");
+  tbody.innerHTML = "";
+  products.forEach((p, idx) => {
+    const formulaName = settings.formulas.find(f => f.id === p.formulaId)?.name || "غير محدد";
+    tbody.insertAdjacentHTML("beforeend", `
+       <tr>
+         <td>${idx + 1}</td>
+         <td>${p.code}</td>
+         <td>${p.name}</td>
+         <td>${formulaName}</td>
+         <td>${money(p.pricePerM2)}</td>
+         <td>${money(p.openingPrice)}</td>
+         <td>${p.isActive ? "نعم" : "لا"}</td>
+         <td><button class="btn btn-secondary" onclick="editProduct(${p.id})">تعديل</button></td>
+         <td><button class="btn btn-danger" onclick="deleteProduct(${p.id})">حذف</button></td>
+       </tr>
+    `);
+  });
+}
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("productEditId").value = p.id;
+  document.getElementById("productCode").value = p.code;
+  document.getElementById("productName").value = p.name;
+  document.getElementById("productFormulaId").value = p.formulaId || "";
+  document.getElementById("productActive").value = String(p.isActive);
+  document.getElementById("productPriceM2").value = p.pricePerM2;
+  document.getElementById("productOpeningPrice").value = p.openingPrice;
+  document.getElementById("productDescription").value = p.description || "";
+  editingImage = p.image || "";
+  document.getElementById("productImagePreview").innerHTML = p.image
+    ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:contain">`
+    : "لا توجد صورة";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function deleteProduct(id) {
+  if (!confirm("حذف المنتج؟")) return;
+  products = products.filter(p => p.id !== id);
+  await setData("cg_products", products);
+  renderProductsAdmin();
+  renderAllRows();
+}
+
+function renderQuotesAdmin() {
+  const tbody = document.getElementById("quotesAdminTable");
+  tbody.innerHTML = "";
+  [...quotes].reverse().forEach(q => {
+    tbody.insertAdjacentHTML("beforeend", `
+       <tr>
+         <td>${q.quoteNo}</td>
+         <td>${q.customer.name || "-"}</td>
+         <td>${q.customer.phone || "-"}</td>
+         <td>${money(q.grandTotal)}</td>
+         <td>${q.createdAt}</td>
+         <td><button class="btn btn-secondary" onclick="openSavedQuote('${q.id}', true)">فتح</button></td>
+         <td><button class="btn btn-danger" onclick="deleteQuote('${q.id}')">حذف</button></td>
+       </tr>
+    `);
+  });
+}
+
+async function deleteQuote(id) {
+  if (!confirm("حذف الكوتيشن؟")) return;
+  quotes = quotes.filter(q => q.id !== id);
+  await setData("cg_quotes", quotes);
+  renderQuotesAdmin();
+  renderSavedQuotes();
+}
+
+function renderSavedQuotes() {
+  const wrap = document.getElementById("savedQuotesList");
+  wrap.innerHTML = "";
+  if (!quotes.length) {
+    wrap.innerHTML = `<div class="note">لا توجد كوتيشنات محفوظة</div>`;
+    return;
+  }
+  [...quotes].reverse().forEach(q => {
+    wrap.insertAdjacentHTML("beforeend", `
+      <div class="saved-quote-card">
+        <h4>${q.quoteNo}</h4>
+        <p><strong>العميل:</strong> ${q.customer.name || "-"}</p>
+        <p><strong>الهاتف:</strong> ${q.customer.phone || "-"}</p>
+        <p><strong>الإجمالي:</strong> ${money(q.grandTotal)}</p>
+        <p><strong>التاريخ:</strong> ${q.createdAt}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn btn-secondary" onclick="openSavedQuote('${q.id}', true)">فتح</button>
+          <button class="btn btn-danger" onclick="deleteQuote('${q.id}')">حذف</button>
+        </div>
+      </div>
+    `);
+  });
+}
+
+// ============================================================
+// 8. دوال إدارة المعادلات
+// ============================================================
+function renderFormulas() {
+  const container = document.getElementById("formulasList");
+  container.innerHTML = "";
+  if (!settings.formulas || settings.formulas.length === 0) {
+    container.innerHTML = `<div class="note">لا توجد معادلات. أضف معادلة جديدة.</div>`;
+    return;
+  }
+  settings.formulas.forEach((f, idx) => {
+    const div = document.createElement("div");
+    div.className = "formula-list-item";
+    div.innerHTML = `
+      <div class="info">
+        <strong>${f.name}</strong> (${f.id})<br>
+        <span style="font-size:0.8rem; color:var(--text-light);">${f.description || ''}</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="editFormula('${f.id}')"><i class="fas fa-edit"></i> تعديل</button>
+        <button class="btn btn-danger" onclick="deleteFormula('${f.id}')"><i class="fas fa-trash"></i> حذف</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function addNewFormula() {
+  const id = "formula_" + Date.now();
+  const name = prompt("أدخل اسم المعادلة الجديدة:");
+  if (!name) return;
+  const description = prompt("أدخل وصفاً للمعادلة (اختياري):") || "";
+  const code = `// اكتب معادلتك هنا
+const w = parseNumber(row.width);
+const h = parseNumber(row.height);
+const qty = row.qty || 1;
+const baseArea = w * h;
+let linePrice = baseArea * Number(product.pricePerM2);
+const total = linePrice * qty;
+return { finalArea: baseArea, linePrice, note: "معادلة جديدة", total, description: product.description || "", baseArea };`;
+  settings.formulas.push({ id, name, description, code });
+  renderFormulas();
+  updateProductFormulaSelect();
+  setData("cg_settings", settings).then(() => alert("تمت إضافة المعادلة"));
+}
+
+function editFormula(id) {
+  const f = settings.formulas.find(x => x.id === id);
+  if (!f) return;
+  const newName = prompt("اسم المعادلة:", f.name);
+  if (newName !== null) f.name = newName;
+  const newDesc = prompt("الوصف:", f.description);
+  if (newDesc !== null) f.description = newDesc;
+  const newCode = prompt("نص المعادلة (JavaScript):", f.code);
+  if (newCode !== null) f.code = newCode;
+  renderFormulas();
+  updateProductFormulaSelect();
+  setData("cg_settings", settings);
+}
+
+async function deleteFormula(id) {
+  if (!confirm("حذف المعادلة؟")) return;
+  settings.formulas = settings.formulas.filter(f => f.id !== id);
+  products.forEach(p => {
+    if (p.formulaId === id) p.formulaId = settings.formulas[0]?.id || null;
+  });
+  renderFormulas();
+  updateProductFormulaSelect();
+  await setData("cg_settings", settings);
+  await setData("cg_products", products);
+}
+
+async function saveAllFormulas() {
+  await setData("cg_settings", settings);
+  alert("تم حفظ جميع المعادلات");
+}
+
+function updateProductFormulaSelect() {
+  const select = document.getElementById("productFormulaId");
+  select.innerHTML = "";
+  settings.formulas.forEach(f => {
+    const opt = document.createElement("option");
+    opt.value = f.id;
+    opt.textContent = f.name;
+    select.appendChild(opt);
+  });
+}
+
+// ============================================================
+// 9. دوال إدارة العناصر (builder)
+// ============================================================
+function addItemRow(data = null) {
+  const id = uid();
+  const defaultProduct = activeProducts()[0]?.id || null;
+
+  let openings = [];
+  if (data && data.openings) {
+    openings = data.openings.map(o => ({ moves: o.moves || 1, meshKey: o.meshKey || "none" }));
+  }
+
+  builderItems.push({
+    id,
+    productId: data?.productId || defaultProduct,
+    width: data?.width || "",
+    height: data?.height || "",
+    qty: data?.qty || 1,
+    openings,
+    note: data?.note || "",
+    slidingMeshKey: data?.slidingMeshKey || "none",
+    customImage: data?.customImage || null
+  });
+
+  renderAllRows();
+  autoSaveCurrentState();
+}
+
+function duplicateItemRow(id) {
+  const row = builderItems.find(r => r.id === id);
+  if (!row) return;
+  const newOpenings = row.openings.map(o => ({ moves: o.moves, meshKey: o.meshKey }));
+  addItemRow({ ...row, id: undefined, openings: newOpenings, slidingMeshKey: row.slidingMeshKey, customImage: row.customImage });
+}
+
+function removeItemRow(id) {
+  builderItems = builderItems.filter(r => r.id !== id);
+  renderAllRows();
+  autoSaveCurrentState();
+}
+
+function updateRowField(id, field, value) {
+  const row = builderItems.find(r => r.id === id);
+  if (!row) return;
+
+  if (field === "productId") {
+    row.productId = value;
+    const product = getProductById(value);
+    if (product && product.category !== "normal") {
+      row.openings = [];
+    } else {
+      if (!row.openings) row.openings = [];
+    }
+  } else if (field === "openingsCount") {
+    const count = parseInt(value, 10) || 0;
+    const newOpenings = [];
+    for (let i = 0; i < count; i++) {
+      if (row.openings && row.openings[i]) {
+        newOpenings.push({ moves: row.openings[i].moves || 1, meshKey: row.openings[i].meshKey || "none" });
+      } else {
+        newOpenings.push({ moves: 1, meshKey: "none" });
+      }
+    }
+    row.openings = newOpenings;
+  } else if (field === "width" || field === "height" || field === "note") {
+    row[field] = value;
+  } else if (field === "qty") {
+    row.qty = parseInt(value, 10) || 1;
+  } else if (field === "slidingMeshKey") {
+    row.slidingMeshKey = value;
+  } else if (field.startsWith("moves_")) {
+    const index = parseInt(field.split("_")[1]);
+    if (!isNaN(index) && row.openings && row.openings[index]) {
+      row.openings[index].moves = parseInt(value, 10) || 1;
+    }
+  } else if (field.startsWith("meshKey_")) {
+    const index = parseInt(field.split("_")[1]);
+    if (!isNaN(index) && row.openings && row.openings[index]) {
+      row.openings[index].meshKey = value;
+    }
+  } else if (field === "customImage") {
+    row.customImage = value;
+  }
+
+  autoSaveCurrentState();
+}
+
+function handleBlur(id, field, e) {
+  updateRowField(id, field, e.target.value);
+  renderAllRows();
+}
+
+function buildOpeningsCountOptions(product, currentCount) {
+  if (!product || product.category !== "normal") {
+    return `<option value="0">بدون فتحات</option>`;
+  }
+  return `
+    <option value="0" ${currentCount === 0 ? "selected" : ""}>بدون فتحات</option>
+    <option value="1" ${currentCount === 1 ? "selected" : ""}>فتحة واحدة</option>
+    <option value="2" ${currentCount === 2 ? "selected" : ""}>فتحتين</option>
+  `;
+}
+
+function buildMovesOptions(selected) {
+  return `
+    <option value="1" ${selected === 1 ? "selected" : ""}>حركة واحدة</option>
+    <option value="2" ${selected === 2 ? "selected" : ""}>حركتين</option>
+  `;
+}
+
+function buildMeshOptions(selectedKey) {
+  let opts = '';
+  meshes.forEach(m => {
+    opts += `<option value="${m.key}" ${selectedKey === m.key ? "selected" : ""}>${m.label} - ${m.price}</option>`;
+  });
+  return opts;
+}
+
+function uploadCustomImage(rowId) {
+  const input = document.getElementById('hiddenImageUpload');
+  input.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const dataUrl = ev.target.result;
+      const row = builderItems.find(r => r.id === rowId);
+      if (row) {
+        row.customImage = dataUrl;
+        autoSaveCurrentState();
+        renderAllRows();
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+}
+
+function removeCustomImage(rowId) {
+  const row = builderItems.find(r => r.id === rowId);
+  if (row) {
+    row.customImage = null;
+    autoSaveCurrentState();
+    renderAllRows();
+  }
+}
+
+function renderAllRows() {
+  const wrap = document.getElementById("itemRows");
+  wrap.innerHTML = "";
+
+  if (!builderItems.length) {
+    wrap.innerHTML = `<div class="note">لم يتم إضافة أي نافذة بعد.</div>`;
+    return;
+  }
+
+  builderItems.forEach((row, i) => {
+    const product = getProductById(row.productId);
+    const productsOptions = activeProducts().map(p =>
+      `<option value="${p.id}" ${Number(row.productId) === Number(p.id) ? "selected" : ""}>${p.code} - ${p.name}</option>`
+    ).join("");
+
+    const calc = calcItem(row);
+    const isNormal = product && product.category === "normal";
+    const isSliding = product && product.category === "sliding";
+    const openingsCount = row.openings ? row.openings.length : 0;
+
+    let dynamicFields = '';
+    if (isNormal) {
+      dynamicFields += `
+        <div class="field">
+          <label>عدد الفتحات</label>
+          <select onchange="updateRowField(${row.id}, 'openingsCount', this.value); renderAllRows();">
+            ${buildOpeningsCountOptions(product, openingsCount)}
+          </select>
+        </div>
+      `;
+
+      for (let j = 0; j < openingsCount; j++) {
+        const op = row.openings[j] || { moves: 1, meshKey: "none" };
+        dynamicFields += `
+          <div class="field">
+            <label>الفتحة ${j+1} - عدد الحركات</label>
+            <select onchange="updateRowField(${row.id}, 'moves_${j}', this.value); renderAllRows();">
+              ${buildMovesOptions(op.moves)}
+            </select>
+          </div>
+          <div class="field">
+            <label>الفتحة ${j+1} - نوع الشبك</label>
+            <select onchange="updateRowField(${row.id}, 'meshKey_${j}', this.value); renderAllRows();">
+              ${buildMeshOptions(op.meshKey)}
+            </select>
+          </div>
+        `;
+      }
+    } else if (isSliding) {
+      dynamicFields += `
+        <div class="field">
+          <label>نوع الشبك (للسلايد)</label>
+          <select onchange="updateRowField(${row.id}, 'slidingMeshKey', this.value); renderAllRows();">
+            ${meshes.map(m => `<option value="${m.key}" ${(row.slidingMeshKey || "none") === m.key ? "selected" : ""}>${m.label} - ${m.price} (يحسب على نصف المساحة)</option>`).join('')}
+          </select>
+        </div>
+      `;
+    } else {
+      dynamicFields = '<div class="field"><label>حساب مباشر</label><input value="مساحة × سعر المتر" readonly></div>';
+    }
+
+    const customImagePreview = row.customImage ? `<img src="${row.customImage}" style="max-width:100%; max-height:50px; object-fit:contain;">` : (product?.image ? `<img src="${product.image}" style="max-width:100%; max-height:50px; object-fit:contain;">` : "لا توجد صورة");
+
+    wrap.insertAdjacentHTML("beforeend", `
+      <div class="item-card">
+        <div class="item-head">
+          <div>
+            <h3 style="margin:0">W${i + 1}</h3>
+            <span class="pill">${product ? product.code : ""}</span>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary" onclick="duplicateItemRow(${row.id})">نسخ</button>
+            <button class="btn btn-danger" onclick="removeItemRow(${row.id})">حذف</button>
+          </div>
+        </div>
+
+        <div class="grid-6">
+          <div class="field">
+            <label>المنتج</label>
+            <select onchange="updateRowField(${row.id}, 'productId', this.value); renderAllRows();">
+              ${productsOptions}
+            </select>
+          </div>
+
+          <div class="field">
+            <label>العرض W</label>
+            <input type="text" inputmode="decimal" value="${escapeAttr(row.width)}" onblur="handleBlur(${row.id}, 'width', event)" placeholder="مثال: 2.25">
+          </div>
+
+          <div class="field">
+            <label>الارتفاع H</label>
+            <input type="text" inputmode="decimal" value="${escapeAttr(row.height)}" onblur="handleBlur(${row.id}, 'height', event)" placeholder="مثال: 2.25">
+          </div>
+
+          <div class="field">
+            <label>الكمية Q</label>
+            <input type="number" min="1" value="${row.qty}" onblur="handleBlur(${row.id}, 'qty', event)">
+          </div>
+
+          ${dynamicFields}
+
+          <div class="field">
+            <label>ملاحظات الصف</label>
+            <input value="${escapeAttr(row.note || "")}" onblur="handleBlur(${row.id}, 'note', event)">
+          </div>
+
+          <div class="field">
+            <label>المساحة الأساسية</label>
+            <input value="${money(calc.baseArea)}" readonly>
+          </div>
+
+          <div class="field">
+            <label>المساحة المحسوبة</label>
+            <input value="${money(calc.finalArea)}" readonly>
+          </div>
+
+          <div class="field">
+            <label>سعر الصف</label>
+            <input value="${money(calc.linePrice)}" readonly>
+          </div>
+
+          <div class="field">
+            <label>إجمالي الصف</label>
+            <input value="${money(calc.total)}" readonly>
+          </div>
+
+          <div class="field">
+            <label>صورة المنتج</label>
+            <div class="preview-box">
+              ${customImagePreview}
+            </div>
+            <div class="custom-image-upload">
+              <button class="btn btn-secondary" onclick="uploadCustomImage(${row.id})"><i class="fas fa-upload"></i> تغيير الصورة</button>
+              ${row.customImage ? `<button class="btn btn-danger" onclick="removeCustomImage(${row.id})"><i class="fas fa-times"></i> إزالة</button>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    `);
+  });
+}
+
+function clearBuilder() {
+  if (!confirm("تفريغ كل العناصر؟")) return;
+  builderItems = [];
+  document.getElementById("customerName").value = "";
+  document.getElementById("customerPhone").value = "";
+  document.getElementById("customerLocation").value = "";
+  document.getElementById("customerNotes").value = "";
+  document.getElementById("quotationPanel").style.display = "none";
+  document.getElementById("quoteControlsPanel").classList.remove("active");
+  renderAllRows();
+  autoSaveCurrentState();
+  document.body.classList.remove("quote-only-mode");
+}
+
+// ============================================================
+// 10. دوال الكود السريع
+// ============================================================
+function applyQuickCode() {
+  const textarea = document.getElementById("quickCodeInput");
+  const rawText = textarea.value;
+  if (!rawText.trim()) {
+    alert("الرجاء إدخال كود واحد أو أكثر، كل سطر يمثل نافذة.");
+    return;
+  }
+
+  const lines = rawText.split('\n').map(line => line.trim()).filter(line => line.length > 0);
+
+  if (lines.length === 0) {
+    alert("لا توجد بيانات صالحة.");
+    return;
+  }
+
+  let errors = [];
+  let successCount = 0;
+
+  lines.forEach((line, index) => {
+    let parts = line.split('+').map(s => s.trim()).filter(s => s.length > 0);
+    if (parts.length < 3) {
+      parts = line.split(/\s+/).filter(s => s.length > 0);
+    }
+
+    if (parts.length < 3) {
+      errors.push(`السطر ${index+1}: "${line}" - صيغة غير صحيحة (يجب: رقم_المنتج+الطول+العرض+الكمية)`);
+      return;
+    }
+
+    const productIndex = parseInt(parts[0]) - 1;
+    if (isNaN(productIndex) || productIndex < 0 || productIndex >= products.length) {
+      errors.push(`السطر ${index+1}: رقم المنتج "${parts[0]}" غير صحيح.`);
+      return;
+    }
+
+    const product = products[productIndex];
+    if (!product) {
+      errors.push(`السطر ${index+1}: المنتج رقم ${parts[0]} غير موجود.`);
+      return;
+    }
+
+    const width = parseNumber(parts[1]);
+    const height = parseNumber(parts[2]);
+    if (isNaN(width) || isNaN(height) || width <= 0 || height <= 0) {
+      errors.push(`السطر ${index+1}: الأبعاد غير صالحة (العرض=${parts[1]}, الارتفاع=${parts[2]}).`);
+      return;
+    }
+
+    let qty = 1;
+    if (parts.length >= 4) {
+      const q = parseInt(parts[3]);
+      if (!isNaN(q) && q > 0) qty = q;
+    }
+
+    addItemRow({
+      productId: product.id,
+      width: width,
+      height: height,
+      qty: qty
+    });
+    successCount++;
+  });
+
+  if (successCount > 0) {
+    textarea.value = '';
+    alert(`✅ تمت إضافة ${successCount} نافذة بنجاح.${errors.length ? '\n⚠️ الأخطاء:\n' + errors.join('\n') : ''}`);
+  } else {
+    alert('❌ لم يتم إضافة أي نافذة. الأخطاء:\n' + errors.join('\n'));
+  }
+}
+
+// ============================================================
+// 11. دوال الكوتيشن (إنشاء، عرض، حفظ، تعديل)
+// ============================================================
+function getShippingDetails(totalArea) {
+  const cbmFactor = settings.cbmFactor || 0.13;
+  const cbm = totalArea * cbmFactor;
+  const shippingRate = settings.shippingRatePerCbm || 75;
+  const cost = cbm * shippingRate;
+  return { cbm, cost };
+}
+
+function updateFinalTotalFromManualShipping() {
+  const input = document.getElementById("shippingCbmResult");
+  let val = parseFloat(input.value);
+  if (isNaN(val)) val = 0;
+  manualShippingOverride = val;
+  updateDiscountAndTotals(true);
+}
+
+function updateDiscountAndTotals(skipManualShippingSync = false) {
+  const discountInput = document.getElementById("discountInput");
+  let disc = parseFloat(discountInput.value);
+  if (isNaN(disc)) disc = 0;
+  currentDiscount = disc;
+  
+  const productsTotal = parseFloat(document.getElementById("grandTotalBox").textContent) || 0;
+  const totalArea = parseFloat(document.getElementById("totalAreaValue").textContent) || 0;
+  
+  const { cbm, cost: autoShippingCost } = getShippingDetails(totalArea);
+  
+  const shippingInput = document.getElementById("shippingCbmResult");
+  const shippingPrint = document.getElementById("shippingCbmResultPrint");
+  
+  if (!skipManualShippingSync) {
+    if (manualShippingOverride !== null) {
+      shippingInput.value = money(manualShippingOverride);
+    } else {
+      shippingInput.value = money(autoShippingCost);
+    }
+  }
+  
+  let finalShippingCost = manualShippingOverride !== null ? manualShippingOverride : autoShippingCost;
+  
+  document.getElementById("shippingAmount").textContent = money(cbm);
+  if (shippingPrint) shippingPrint.textContent = money(finalShippingCost);
+  
+  const finalTotal = productsTotal + finalShippingCost - (disc > 0 ? disc : 0);
+  
+  const discountRow = document.getElementById("discountRow");
+  const discountSpan = document.getElementById("discountAmount");
+  if (disc > 0) {
+    discountSpan.textContent = money(disc);
+    discountRow.style.display = "block";
+  } else {
+    discountRow.style.display = "none";
+  }
+  document.getElementById("finalTotalBox").textContent = money(finalTotal < 0 ? 0 : finalTotal);
+  
+  const printTotalDiv = document.getElementById("printGrandTotal");
+  if (printTotalDiv) {
+    printTotalDiv.innerHTML = `<i class="fas fa-chart-line"></i> إجمالي المساحة الكلية: ${money(totalArea)} م²<br><i class="fas fa-gem"></i> السعر شامل التوصيل والتركيب: ${money(productsTotal)} ريال<br><i class="fas fa-truck"></i> الشحن: ${money(cbm)} CBM = ${money(finalShippingCost)} ريال`;
+    if (disc > 0) {
+      printTotalDiv.innerHTML += `<br><i class="fas fa-tag"></i> الخصم: ${money(disc)} ريال<br><i class="fas fa-file-invoice-dollar"></i> المبلغ الإجمالي النهائي: ${money(finalTotal < 0 ? 0 : finalTotal)} ريال`;
+    } else {
+      printTotalDiv.innerHTML += `<br><i class="fas fa-file-invoice-dollar"></i> المبلغ الإجمالي النهائي: ${money(finalTotal < 0 ? 0 : finalTotal)} ريال`;
+    }
+  }
+}
+
+function regenerateGrandTotal() {
+  let grand = 0;
+  let totalArea = 0;
+  const rows = document.querySelectorAll("#quotationBody tr");
+  rows.forEach(tr => {
+    const totalInput = tr.querySelector(".row-total-edit");
+    const qtyCell = tr.querySelector(".qty-cell");
+    const areaCell = tr.querySelector(".col-m2");
+    if (totalInput) grand += Number(totalInput.value || 0);
+    if (qtyCell && areaCell) {
+      const areaVal = parseNumber(areaCell.textContent);
+      const qtyVal = parseInt(qtyCell.textContent) || 1;
+      totalArea += areaVal * qtyVal;
+    }
+  });
+  document.getElementById("grandTotalBox").textContent = money(grand);
+  document.getElementById("totalAreaValue").textContent = money(totalArea);
+  manualShippingOverride = null;
+  updateDiscountAndTotals();
+}
+
+function autoRowTotal(priceInput) {
+  const row = priceInput.closest("tr");
+  const qtyCell = row.querySelector(".qty-cell");
+  const qty = Number(qtyCell ? qtyCell.textContent : 1);
+  const totalInput = row.querySelector(".row-total-edit");
+  totalInput.value = money(Number(priceInput.value || 0) * qty);
+  regenerateGrandTotal();
+}
+
+function renderColumnControls() {
+  const panel = document.getElementById("quoteControlsPanel");
+  const box = document.getElementById("columnControls");
+  box.innerHTML = "";
+
+  Object.keys(columnLabels).forEach(key => {
+    const val = currentColumnWidths[key] ?? defaultColumnWidths[key];
+    box.insertAdjacentHTML("beforeend", `
+      <div class="col-control">
+        <label>
+          <span>${columnLabels[key]}</span>
+          <span id="colVal_${key}">${val}%</span>
+        </label>
+        <input type="range" min="4" max="35" step="1" value="${val}" oninput="updateColumnWidth('${key}', this.value)">
+      </div>
+    `);
+  });
+
+  panel.classList.add("active");
+}
+
+function applyColumnWidths(widths = null) {
+  if (widths) currentColumnWidths = { ...defaultColumnWidths, ...widths };
+
+  document.documentElement.style.setProperty('--col-no', `${currentColumnWidths.no}%`);
+  document.documentElement.style.setProperty('--col-h', `${currentColumnWidths.h}%`);
+  document.documentElement.style.setProperty('--col-w', `${currentColumnWidths.w}%`);
+  document.documentElement.style.setProperty('--col-m2', `${currentColumnWidths.m2}%`);
+  document.documentElement.style.setProperty('--col-q', `${currentColumnWidths.q}%`);
+  document.documentElement.style.setProperty('--col-style', `${currentColumnWidths.style}%`);
+  document.documentElement.style.setProperty('--col-price', `${currentColumnWidths.price}%`);
+  document.documentElement.style.setProperty('--col-total', `${currentColumnWidths.total}%`);
+  document.documentElement.style.setProperty('--col-note', `${currentColumnWidths.note}%`);
+  document.documentElement.style.setProperty('--col-desc', `${currentColumnWidths.desc}%`);
+
+  setData("cg_column_widths", currentColumnWidths);
+}
+
+function updateColumnWidth(key, value) {
+  currentColumnWidths[key] = Number(value);
+  const label = document.getElementById(`colVal_${key}`);
+  if (label) label.textContent = `${value}%`;
+  applyColumnWidths();
+}
+
+function resetColumnWidths() {
+  currentColumnWidths = { ...defaultColumnWidths };
+  applyColumnWidths();
+  renderColumnControls();
+}
+
+function makeColumnsResizable() {
+  const table = document.getElementById("quotationTable");
+  if (!table) return;
+
+  document.querySelectorAll('.resize-handle').forEach(h => h.remove());
+
+  const cols = table.querySelectorAll("th[data-col]");
+  cols.forEach(th => {
+    const key = th.dataset.col;
+    const handle = document.createElement("div");
+    handle.className = "resize-handle";
+    th.style.position = "relative";
+    th.appendChild(handle);
+
+    let startX, startWidth;
+    handle.addEventListener("mousedown", (e) => {
+      startX = e.clientX;
+      startWidth = th.offsetWidth;
+
+      function onMouseMove(ev) {
+        const tableWidth = table.offsetWidth || 1;
+        let newWidthPx = startWidth + (ev.clientX - startX);
+        if (newWidthPx < 40) newWidthPx = 40;
+        const newPercent = Math.max(4, Math.min(35, Math.round((newWidthPx / tableWidth) * 100)));
+        updateColumnWidth(key, newPercent);
+
+        const slider = document.querySelector(`input[oninput="updateColumnWidth('${key}', this.value)"]`);
+        if (slider) slider.value = newPercent;
+      }
+
+      function onMouseUp() {
+        document.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("mouseup", onMouseUp);
+      }
+
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  });
+}
+
+function collectCurrentQuoteRowsFromDOM() {
+  const rows = [];
+  const trList = [...document.querySelectorAll("#quotationBody tr")];
+
+  trList.forEach((tr, index) => {
+    const rowMeta = JSON.parse(tr.dataset.rowmeta || "{}");
+    const priceInput = tr.querySelector(".row-price-edit");
+    const totalInput = tr.querySelector(".row-total-edit");
+    const noteTextarea = tr.querySelector(".note-cell textarea");
+    const descTextarea = tr.querySelector(".desc-cell textarea");
+    const styleCell = tr.querySelector(".style-cell");
+
+    rowMeta.price = priceInput ? priceInput.value : rowMeta.price;
+    rowMeta.total = totalInput ? totalInput.value : rowMeta.total;
+    rowMeta.note = noteTextarea ? noteTextarea.value : (rowMeta.note || "");
+    if (descTextarea) rowMeta.description = descTextarea.value;
+    if (styleCell) {
+      const img = styleCell.querySelector('.style-img');
+      if (img && img.src) {
+        rowMeta.customImage = img.src;
+      } else {
+        rowMeta.customImage = null;
+      }
+      rowMeta.styleHtml = styleCell.innerHTML;
+    }
+
+    rowMeta.domIndex = index;
+    rows.push(rowMeta);
+  });
+
+  return rows;
+}
+
+function changeStyleImage(rowUid) {
+  const fileInput = document.getElementById("hiddenImageUpload");
+  fileInput.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const newImageUrl = ev.target.result;
+      const targetCell = document.querySelector(`td.style-cell[data-rowuid="${rowUid}"]`);
+      if (targetCell) {
+        targetCell.innerHTML = `<div class="style-img-container"><img class="style-img" src="${newImageUrl}" alt="style"><div class="edit-image-btn" onclick="event.stopPropagation(); changeStyleImage('${rowUid}')"><i class="fas fa-pen"></i></div></div>`;
+        const tr = targetCell.closest('tr');
+        if (tr && tr.dataset.rowmeta) {
+          let rowData = JSON.parse(tr.dataset.rowmeta);
+          rowData.customImage = newImageUrl;
+          tr.dataset.rowmeta = JSON.stringify(rowData);
+        }
+      }
+      regenerateGrandTotal();
+    };
+    reader.readAsDataURL(file);
+  };
+  fileInput.click();
+}
+
+function editDimension(rowIndex, field, event) {
+  let newValue = event.target.innerText.trim();
+  if (newValue === "") newValue = "0";
+  newValue = parseNumber(newValue);
+  if (isNaN(newValue)) newValue = 0;
+  if (builderItems[rowIndex]) {
+    if (field === 'width') {
+      builderItems[rowIndex].width = newValue;
+    } else if (field === 'height') {
+      builderItems[rowIndex].height = newValue;
+    }
+    generateQuotation(false);
+    autoSaveCurrentState();
+  }
+  event.target.innerText = newValue;
+}
+
+function renderQuoteRows(rowsData) {
+  let tbodyHtml = '';
+
+  rowsData.forEach((r, idx) => {
+    const styleHidden = !!r.styleHidden;
+    const descHidden = !!r.descHidden;
+    const rowUid = r.rowUid || 'row_' + Math.random().toString(36).substr(2, 8);
+    r.rowUid = rowUid;
+    const rowMeta = escapeAttr(JSON.stringify(r));
+
+    tbodyHtml += `<tr data-rowmeta='${rowMeta}'>`;
+    tbodyHtml += `<td class="col-no"><span contenteditable="true" onblur="updateRowLabel(this, ${idx})">${r.itemNo}</span></td>`;
+    tbodyHtml += `<td class="col-h"><span contenteditable="true" onblur="editDimension(${idx}, 'height', event)">${r.height}</span></td>`;
+    tbodyHtml += `<td class="col-w"><span contenteditable="true" onblur="editDimension(${idx}, 'width', event)">${r.width}</span></td>`;
+    tbodyHtml += `<td class="col-m2">${r.area}</td>`;
+    tbodyHtml += `<td class="col-q qty-cell">${r.qty}</td>`;
+
+    if (!styleHidden) {
+      let styleContent = r.styleHtml || "";
+      let imageSrc = r.customImage || (r.styleHtml ? r.styleHtml.match(/src="([^"]+)"/)?.[1] : null);
+      if (imageSrc) {
+        styleContent = `<div class="style-img-container"><img class="style-img" src="${imageSrc}" alt="style"><div class="edit-image-btn" onclick="event.stopPropagation(); changeStyleImage('${rowUid}')"><i class="fas fa-pen"></i></div></div>`;
+      } else if (r.styleHtml && !r.styleHtml.includes('style-img')) {
+        styleContent = `<div class="style-placeholder">${r.styleHtml.replace(/<[^>]*>/g, '') || 'NO IMAGE'}<div class="placeholder-edit" onclick="event.stopPropagation(); changeStyleImage('${rowUid}')"><i class="fas fa-pen"></i></div></div>`;
+      } else if (!r.styleHtml) {
+        styleContent = `<div class="style-placeholder">NO IMAGE<div class="placeholder-edit" onclick="event.stopPropagation(); changeStyleImage('${rowUid}')"><i class="fas fa-pen"></i></div></div>`;
+      }
+      tbodyHtml += `<td class="style-cell col-style" data-rowuid="${rowUid}" rowspan="${r.styleRowSpan || 1}">${styleContent}</td>`;
+    }
+
+    tbodyHtml += `<td class="col-price"><input class="editable-input row-price-edit" type="number" step="0.01" value="${r.price}" oninput="autoRowTotal(this)"></td>`;
+    tbodyHtml += `<td class="col-total"><input class="editable-input row-total-edit" type="number" step="0.01" value="${r.total}" oninput="regenerateGrandTotal()"></td>`;
+    tbodyHtml += `<td class="col-note"><textarea class="editable-textarea" style="min-height:60px; white-space:pre-wrap;">${(r.note || "").replace(/\n/g, '\\n')}</textarea><div class="print-text" style="display:none">${escapeAttr(r.note || "")}</div></td>`;
+
+    if (!descHidden) {
+      tbodyHtml += `<td class="desc-cell" rowspan="${r.descRowSpan || 1}"><textarea class="editable-textarea" style="min-height:100px; white-space:pre-wrap;">${(r.description || "").replace(/\n/g, '\\n')}</textarea><div class="print-text" style="display:none">${escapeAttr(r.description || "")}</div></td>`;
+    }
+
+    tbodyHtml += `</tr>`;
+  });
+
+  document.getElementById("quotationBody").innerHTML = tbodyHtml;
+}
+
+function updateRowLabel(span, idx) {
+  let newLabel = span.innerText.trim();
+  if (newLabel === "") newLabel = `W${idx+1}`;
+  span.innerText = newLabel;
+  const tr = span.closest("tr");
+  if (tr && tr.dataset.rowmeta) {
+    let data = JSON.parse(tr.dataset.rowmeta);
+    data.itemNo = newLabel;
+    tr.dataset.rowmeta = JSON.stringify(data);
+  }
+}
+
+function buildRowsDataFromBuilder() {
+  const rowsData = [];
+  let grandTotal = 0;
+
+  builderItems.forEach((row, i) => {
+    const calc = calcItem(row);
+    grandTotal += calc.total;
+
+    rowsData.push({
+      index: i,
+      itemNo: `W${i + 1}`,
+      height: row.height || 0,
+      width: row.width || 0,
+      area: money(calc.baseArea),
+      qty: row.qty || 1,
+      styleHtml: row.customImage ? `<img class="style-img" src="${row.customImage}" alt="style">` : (calc.product?.image ? `<img class="style-img" src="${calc.product.image}" alt="style">` : `<div class="style-placeholder">${calc.product?.code || ""}</div>`),
+      price: money(calc.linePrice),
+      total: money(calc.total),
+      note: calc.note || "",
+      description: calc.description || "",
+      productId: row.productId,
+      styleRowSpan: 1,
+      descRowSpan: 1,
+      styleHidden: false,
+      descHidden: false,
+      customImage: row.customImage || null
+    });
+  });
+
+  for (let i = 0; i < rowsData.length; i++) {
+    if (rowsData[i].styleHidden) continue;
+    let rowSpan = 1;
+    for (let j = i + 1; j < rowsData.length; j++) {
+      if (rowsData[j].productId === rowsData[i].productId) {
+        rowSpan++;
+      } else {
+        break;
+      }
+    }
+    rowsData[i].styleRowSpan = rowSpan;
+    rowsData[i].descRowSpan = rowSpan;
+
+    if (rowSpan > 1) {
+      for (let k = i + 1; k < i + rowSpan; k++) {
+        rowsData[k].styleHidden = true;
+        rowsData[k].descHidden = true;
+      }
+    }
+  }
+
+  return { rowsData, grandTotal };
+}
+
+let printHeaderRow = null;
+function preparePrint() {
+  const table = document.getElementById("quotationTable");
+  const originalThead = table.querySelector("thead");
+  const tbody = table.querySelector("tbody");
+  if (!originalThead || !tbody) return;
+
+  const existingPrintRow = tbody.querySelector(".print-header-row");
+  if (existingPrintRow) existingPrintRow.remove();
+
+  const headerCells = originalThead.querySelectorAll("th");
+  const newRow = document.createElement("tr");
+  newRow.classList.add("print-header-row");
+  headerCells.forEach(cell => {
+    const newCell = document.createElement("th");
+    newCell.textContent = cell.textContent;
+    cell.className.split(' ').forEach(cls => newCell.classList.add(cls));
+    newRow.appendChild(newCell);
+  });
+  if (tbody.firstChild) {
+    tbody.insertBefore(newRow, tbody.firstChild);
+  } else {
+    tbody.appendChild(newRow);
+  }
+  printHeaderRow = newRow;
+}
+
+function restorePrint() {
+  if (printHeaderRow && printHeaderRow.parentNode) {
+    printHeaderRow.remove();
+    printHeaderRow = null;
+  }
+}
+
+function preparePrintAndPrint() {
+  preparePrint();
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { restorePrint(); }, 500);
+  }, 100);
+}
+
+function generateQuotation(openFullPage = false) {
+  if (!builderItems.length) {
+    alert("أضف نافذة واحدة على الأقل");
+    return;
+  }
+
+  const customer = {
+    name: document.getElementById("customerName").value.trim(),
+    phone: document.getElementById("customerPhone").value.trim(),
+    location: document.getElementById("customerLocation").value.trim(),
+    notes: document.getElementById("customerNotes").value.trim()
+  };
+
+  const quoteNo = nextQuoteNo();
+
+  document.getElementById("quoteCompanyName").textContent = settings.companyName || "";
+  document.getElementById("quoteHeaderLeft").textContent = settings.leftText || "";
+  document.getElementById("quoteHeaderRight").textContent = settings.rightText || "";
+  document.getElementById("quoteSerialLine").textContent = `SR. NO. : ${quoteNo}`;
+  document.getElementById("quoteCustomerBox").textContent = customer.name || "Customer Name";
+
+  const logo = document.getElementById("quoteLogo");
+  if (settings.logo) {
+    logo.src = settings.logo;
+    logo.style.display = "block";
+  } else {
+    logo.style.display = "none";
+  }
+
+  const { rowsData, grandTotal } = buildRowsDataFromBuilder();
+  renderQuoteRows(rowsData);
+
+  document.getElementById("grandTotalBox").textContent = money(grandTotal);
+  let totalArea = 0;
+  builderItems.forEach(row => {
+    const w = parseNumber(row.width);
+    const h = parseNumber(row.height);
+    const qty = row.qty || 1;
+    totalArea += (w * h) * qty;
+  });
+  document.getElementById("totalAreaValue").textContent = money(totalArea);
+  
+  const discountInput = document.getElementById("discountInput");
+  discountInput.value = "";
+  currentDiscount = 0;
+  manualShippingOverride = null;
+  updateDiscountAndTotals();
+  
+  document.getElementById("quotationPanel").style.display = "block";
+  currentQuoteId = uid().toString();
+
+  document.getElementById("quotationPanel").dataset.currentQuoteData = JSON.stringify({
+    id: currentQuoteId,
+    quoteNo,
+    customer,
+    createdAt: new Date().toLocaleString("en-GB"),
+    rawItems: builderItems,
+    rowsData: rowsData,
+    discount: 0
+  });
+
+  renderColumnControls();
+  applyColumnWidths(currentColumnWidths);
+  setTimeout(() => makeColumnsResizable(), 100);
+
+  if (openFullPage) {
+    enterQuoteOnlyMode();
+  } else {
+    document.body.classList.remove("quote-only-mode");
+  }
+
+  window.scrollTo({ top: document.getElementById("quotationPanel").offsetTop - 20, behavior: "smooth" });
+}
+
+async function saveCurrentQuote() {
+  const raw = document.getElementById("quotationPanel").dataset.currentQuoteData;
+  if (!raw) {
+    alert("أنشئ الكوتيشن أولاً");
+    return;
+  }
+
+  const meta = JSON.parse(raw);
+  const editableCustomerName = document.getElementById("quoteCustomerBox").textContent;
+  if (editableCustomerName && editableCustomerName !== "Customer Name") {
+    meta.customer.name = editableCustomerName;
+    document.getElementById("customerName").value = editableCustomerName;
+  }
+  const editableQuoteNo = document.getElementById("quoteSerialLine").textContent.replace("SR. NO. : ", "");
+  if (editableQuoteNo) meta.quoteNo = editableQuoteNo;
+
+  const rows = collectCurrentQuoteRowsFromDOM();
+  const discountVal = parseFloat(document.getElementById("discountInput").value) || 0;
+  const finalTotal = parseFloat(document.getElementById("finalTotalBox").textContent) || 0;
+
+  const data = {
+    id: meta.id,
+    quoteNo: meta.quoteNo,
+    customer: meta.customer,
+    createdAt: meta.createdAt,
+    grandTotal: document.getElementById("grandTotalBox").textContent,
+    finalTotal: money(finalTotal),
+    discount: discountVal,
+    manualShipping: manualShippingOverride,
+    header: {
+      companyName: document.getElementById("quoteCompanyName").textContent,
+      leftText: document.getElementById("quoteHeaderLeft").textContent,
+      rightText: document.getElementById("quoteHeaderRight").textContent,
+      logo: settings.logo || ""
+    },
+    rows,
+    columnWidths: { ...currentColumnWidths }
+  };
+
+  if (!quotes) quotes = [];
+
+  const existingIndex = quotes.findIndex(q => q.id === data.id);
+  if (existingIndex >= 0) {
+    quotes[existingIndex] = data;
+  } else {
+    quotes.push(data);
+  }
+
+  const saved = await setData("cg_quotes", quotes);
+  if (saved) {
+    renderSavedQuotes();
+    renderQuotesAdmin();
+    enterQuoteOnlyMode();
+    alert("✅ تم حفظ الكوتيشن بنجاح");
+  } else {
+    alert("❌ فشل حفظ الكوتيشن، يرجى المحاولة مرة أخرى");
+  }
+}
+
+async function saveCurrentQuoteChanges() {
+  const raw = document.getElementById("quotationPanel").dataset.currentQuoteData;
+  if (!raw) {
+    alert("لا يوجد كوتيشن مفتوح لحفظ التعديلات.");
+    return;
+  }
+
+  const meta = JSON.parse(raw);
+  const rows = collectCurrentQuoteRowsFromDOM();
+  const discountVal = parseFloat(document.getElementById("discountInput").value) || 0;
+  const finalTotal = parseFloat(document.getElementById("finalTotalBox").textContent) || 0;
+
+  const updatedData = {
+    id: meta.id,
+    quoteNo: meta.quoteNo,
+    customer: meta.customer,
+    createdAt: meta.createdAt,
+    grandTotal: document.getElementById("grandTotalBox").textContent,
+    finalTotal: money(finalTotal),
+    discount: discountVal,
+    manualShipping: manualShippingOverride,
+    header: {
+      companyName: document.getElementById("quoteCompanyName").textContent,
+      leftText: document.getElementById("quoteHeaderLeft").textContent,
+      rightText: document.getElementById("quoteHeaderRight").textContent,
+      logo: settings.logo || ""
+    },
+    rows,
+    columnWidths: { ...currentColumnWidths }
+  };
+
+  const existingIndex = quotes.findIndex(q => q.id === updatedData.id);
+  if (existingIndex >= 0) {
+    quotes[existingIndex] = updatedData;
+  } else {
+    quotes.push(updatedData);
+  }
+
+  const saved = await setData("cg_quotes", quotes);
+  if (saved) {
+    renderSavedQuotes();
+    renderQuotesAdmin();
+    document.getElementById("quotationPanel").dataset.currentQuoteData = JSON.stringify(updatedData);
+    alert("✅ تم حفظ التعديلات بنجاح");
+  } else {
+    alert("❌ فشل حفظ التعديلات");
+  }
+}
+
+function openSavedQuote(id, fullPage = true) {
+  const q = quotes.find(x => x.id === id);
+  if (!q) return;
+
+  document.getElementById("quoteCompanyName").textContent = q.header.companyName || settings.companyName || "";
+  document.getElementById("quoteHeaderLeft").textContent = q.header.leftText || settings.leftText || "";
+  document.getElementById("quoteHeaderRight").textContent = q.header.rightText || settings.rightText || "";
+  document.getElementById("quoteSerialLine").textContent = `SR. NO. : ${q.quoteNo}`;
+  document.getElementById("quoteCustomerBox").textContent = q.customer.name || "Customer Name";
+
+  const logo = document.getElementById("quoteLogo");
+  if (q.header.logo) {
+    logo.src = q.header.logo;
+    logo.style.display = "block";
+  } else {
+    logo.style.display = "none";
+  }
+
+  renderQuoteRows(q.rows || []);
+  document.getElementById("grandTotalBox").textContent = q.grandTotal || "0";
+  
+  let totalArea = 0;
+  if (q.rows) {
+    q.rows.forEach(r => {
+      const area = parseNumber(r.area);
+      const qty = parseInt(r.qty) || 1;
+      totalArea += area * qty;
+    });
+  }
+  document.getElementById("totalAreaValue").textContent = money(totalArea);
+  
+  const discountValue = q.discount || 0;
+  document.getElementById("discountInput").value = discountValue;
+  currentDiscount = discountValue;
+  manualShippingOverride = q.manualShipping || null;
+  updateDiscountAndTotals();
+  
+  document.getElementById("quotationPanel").style.display = "block";
+  document.getElementById("publicView").classList.remove("hidden");
+  document.getElementById("savedQuotesView").classList.add("hidden");
+  document.getElementById("adminWrap").style.display = "none";
+
+  currentQuoteId = q.id;
+  document.getElementById("quotationPanel").dataset.currentQuoteData = JSON.stringify({
+    id: q.id,
+    quoteNo: q.quoteNo,
+    customer: q.customer,
+    createdAt: q.createdAt,
+    rawItems: [],
+    rowsData: q.rows,
+    discount: discountValue
+  });
+
+  currentColumnWidths = { ...defaultColumnWidths, ...(q.columnWidths || defaultColumnWidths) };
+  renderColumnControls();
+  applyColumnWidths(currentColumnWidths);
+  setTimeout(() => makeColumnsResizable(), 100);
+
+  if (fullPage) {
+    enterQuoteOnlyMode();
+  } else {
+    document.body.classList.remove("quote-only-mode");
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================
+// 12. دوال مشاركة واتساب واختيار العملاء
+// ============================================================
+function shareViaWhatsApp() {
+  const grandTotal = document.getElementById("grandTotalBox").textContent;
+  const shippingAmount = document.getElementById("shippingAmount").textContent;
+  const shippingCost = document.getElementById("shippingCbmResult").value;
+  const finalTotal = document.getElementById("finalTotalBox").textContent;
+  const quoteNo = document.getElementById("quoteSerialLine").textContent.replace("SR. NO. : ", "");
+  let message = `Blue Wave welcomes you 🤝\nYour quotation number ${quoteNo} is ready\nProducts total: ${grandTotal} OMR\nShipping: ${shippingAmount} CBM = ${shippingCost} OMR`;
+  const discount = currentDiscount;
+  if (discount > 0) {
+    message += `\nDiscount: ${money(discount)} OMR`;
+  }
+  message += `\nFinal Total: ${finalTotal} OMR\nBest regards, Blue Wave Service`;
+  const encoded = encodeURIComponent(message);
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (isMobile) {
+    window.location.href = `whatsapp://send?text=${encoded}`;
+    setTimeout(function() {
+      window.open(`https://wa.me/?text=${encoded}`, '_blank');
+    }, 1000);
+  } else {
+    window.open(`https://wa.me/?text=${encoded}`, '_blank');
+  }
+}
+
+function showCustomerPicker() {
+  if (!quotes.length) {
+    alert("لا يوجد عملاء سابقين");
+    return;
+  }
+
+  const uniqueCustomers = new Map();
+  quotes.forEach(q => {
+    if (q.customer && q.customer.name) {
+      const key = q.customer.name + (q.customer.phone || '');
+      if (!uniqueCustomers.has(key)) {
+        uniqueCustomers.set(key, q.customer);
+      }
+    }
+  });
+
+  const customers = Array.from(uniqueCustomers.values());
+  const list = document.getElementById("customerList");
+  list.innerHTML = customers.map(c =>
+    `<li onclick="selectCustomer('${escapeJs(c.name)}', '${escapeJs(c.phone || '')}', '${escapeJs(c.location || '')}', '${escapeJs(c.notes || '')}')">
+      <strong>${c.name}</strong> ${c.phone ? ' - ' + c.phone : ''}
+    </li>`
+  ).join('');
+
+  document.getElementById("customerPickerModal").style.display = 'flex';
+}
+
+function selectCustomer(name, phone, location, notes) {
+  document.getElementById("customerName").value = name;
+  document.getElementById("customerPhone").value = phone;
+  document.getElementById("customerLocation").value = location;
+  document.getElementById("customerNotes").value = notes;
+  closeModal();
+  autoSaveCurrentState();
+}
+
+function showQuotePicker() {
+  if (!quotes.length) {
+    alert("لا توجد كوتيشنات سابقة");
+    return;
+  }
+
+  const list = document.getElementById("quoteList");
+  list.innerHTML = quotes.map(q =>
+    `<li onclick="addItemsFromQuote('${q.id}')">
+      <strong>${q.quoteNo}</strong> - ${q.customer.name || 'بدون اسم'} (${q.createdAt})
+    </li>`
+  ).join('');
+
+  document.getElementById("quotePickerModal").style.display = 'flex';
+}
+
+function addItemsFromQuote(quoteId) {
+  const q = quotes.find(x => x.id === quoteId);
+  if (!q || !q.rows) return;
+
+  q.rows.forEach(r => {
+    let productId = null;
+    const productCodeMatch = (r.styleHtml || "").match(/style-placeholder">([^<]+)/);
+    if (productCodeMatch) {
+      const code = productCodeMatch[1];
+      const prod = products.find(p => p.code === code);
+      if (prod) productId = prod.id;
+    }
+
+    if (!productId) {
+      const prod = products.find(p => (r.description || "").includes((p.description || "").split('\n')[0]));
+      if (prod) productId = prod.id;
+    }
+
+    if (!productId) productId = activeProducts()[0]?.id;
+
+    builderItems.push({
+      id: uid(),
+      productId: productId,
+      width: r.width || r.w || "",
+      height: r.height || r.h || "",
+      qty: parseInt(r.qty || r.q) || 1,
+      openings: [],
+      note: r.note || "",
+      slidingMeshKey: "none",
+      customImage: r.customImage || null
+    });
+  });
+
+  closeModal();
+  renderAllRows();
+  autoSaveCurrentState();
+}
+
+// ============================================================
+// 13. دوال استيراد PDF
+// ============================================================
+async function importFromPDF() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/pdf';
+  
+  input.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    const modal = document.getElementById("pdfResultModal");
+    const content = document.getElementById("pdfResultContent");
+    modal.style.display = 'flex';
+    content.innerHTML = `<div style="text-align:center;padding:20px;"><span class="loading-spinner"></span> جاري قراءة ملف PDF...</div>`;
+    
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      
+      let fullText = '';
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const textContent = await page.getTextContent();
+        const pageText = textContent.items.map(item => item.str).join(' ');
+        fullText += pageText + '\n';
+      }
+      
+      pdfExtractedData = extractQuotationDataAdvanced(fullText);
+      displayPdfResults(pdfExtractedData);
+      
+    } catch (error) {
+      console.error('خطأ في قراءة PDF:', error);
+      content.innerHTML = `<div style="color:var(--danger);text-align:center;padding:20px;">
+        <i class="fas fa-exclamation-triangle"></i> خطأ في قراءة ملف PDF. تأكد أن الملف صحيح وغير مشفر.
+      </div>`;
+    }
+  };
+  
+  input.click();
+}
+
+function extractQuotationDataAdvanced(text) {
+  const result = {
+    customerName: '',
+    customerPhone: '',
+    items: []
+  };
+
+  const customerMatch = text.match(/(?:عميل|Client|Customer|Name)\s*[:.]?\s*([^\n\d]+)/i) || 
+                        text.match(/^(?:[A-Za-z\u0621-\u064A]+\s+){2,}/m);
+  if (customerMatch) {
+    result.customerName = customerMatch[1]?.trim() || customerMatch[0]?.trim() || '';
+  }
+
+  const phoneMatch = text.match(/(\d{2,4}\s*\d{2,4}\s*\d{2,4})|(\d{8,})/);
+  if (phoneMatch) result.customerPhone = phoneMatch[0].trim();
+
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+
+  const windowRegex = /^(W\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+(.*)/i;
+  const windowRegex2 = /^(W\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+(.*)/i;
+
+  for (let line of lines) {
+    let match = line.match(windowRegex);
+    if (match) {
+      const item = {
+        windowId: match[1],
+        width: parseFloat(match[2]),
+        height: parseFloat(match[3]),
+        area: parseFloat(match[4]),
+        qty: parseInt(match[5]),
+        price: parseFloat(match[7]),
+        total: parseFloat(match[8]),
+        note: match[9]?.trim() || '',
+        productCode: ''
+      };
+      const codeMatch = item.note.match(/([A-Z]{2,3}-\d{2,3})/);
+      if (codeMatch) item.productCode = codeMatch[1];
+      result.items.push(item);
+    } else {
+      match = line.match(windowRegex2);
+      if (match) {
+        const item = {
+          windowId: match[1],
+          width: parseFloat(match[2]),
+          height: parseFloat(match[3]),
+          area: parseFloat(match[4]),
+          qty: parseInt(match[5]),
+          price: 0,
+          total: 0,
+          note: match[6]?.trim() || '',
+          productCode: ''
+        };
+        const codeMatch = item.note.match(/([A-Z]{2,3}-\d{2,3})/);
+        if (codeMatch) item.productCode = codeMatch[1];
+        result.items.push(item);
+      }
+    }
+  }
+
+  return result;
+}
+
+function displayPdfResults(data) {
+  const content = document.getElementById("pdfResultContent");
+  if (!data.items.length && !data.customerName) {
+    content.innerHTML = `<div style="color:var(--danger);text-align:center;padding:20px;">
+      <i class="fas fa-exclamation-triangle"></i> لم يتم العثور على بيانات كوتيشن في هذا الملف.
+    </div>`;
+    return;
+  }
+
+  let html = '';
+  if (data.customerName) {
+    html += `<div class="pdf-result-item"><strong>العميل:</strong> ${data.customerName}</div>`;
+  }
+  if (data.customerPhone) {
+    html += `<div class="pdf-result-item"><strong>الهاتف:</strong> ${data.customerPhone}</div>`;
+  }
+  if (data.items.length) {
+    html += `<div style="margin-top:12px;"><strong>العناصر المستخرجة (${data.items.length}):</strong></div>`;
+    data.items.forEach((item, i) => {
+      html += `<div class="pdf-result-item">
+        <strong>${item.windowId}:</strong> العرض: ${item.width} | الارتفاع: ${item.height} | المساحة: ${item.area} | الكمية: ${item.qty}
+        ${item.price ? `| السعر: ${item.price}` : ''}
+        ${item.total ? `| الإجمالي: ${item.total}` : ''}
+        ${item.note ? `| ملاحظات: ${item.note}` : ''}
+      </div>`;
+    });
+  }
+  content.innerHTML = html;
+}
+
+function applyPdfData() {
+  if (!pdfExtractedData) return;
+  
+  if (pdfExtractedData.customerName) {
+    document.getElementById("customerName").value = pdfExtractedData.customerName;
+  }
+  if (pdfExtractedData.customerPhone) {
+    document.getElementById("customerPhone").value = pdfExtractedData.customerPhone;
+  }
+  
+  if (pdfExtractedData.items.length) {
+    pdfExtractedData.items.forEach(item => {
+      let productId = activeProducts()[0]?.id;
+      if (item.productCode) {
+        const prod = products.find(p => p.code === item.productCode);
+        if (prod) productId = prod.id;
+      }
+      builderItems.push({
+        id: uid(),
+        productId: productId,
+        width: item.width || "",
+        height: item.height || "",
+        qty: item.qty || 1,
+        openings: [],
+        note: item.note || "",
+        slidingMeshKey: "none",
+        customImage: null
+      });
+    });
+    renderAllRows();
+    autoSaveCurrentState();
+  }
+  
+  closeModal();
+  pdfExtractedData = null;
+  document.getElementById("itemRows").scrollIntoView({ behavior: "smooth" });
+}
+
+// ============================================================
+// 14. دوال التصدير والاستيراد
+// ============================================================
+async function exportAllData() {
+  const allData = { settings, products, meshes, quotes, columnWidths: currentColumnWidths };
+  const dataStr = JSON.stringify(allData, null, 2);
+  const blob = new Blob([dataStr], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `bluewave_full_backup_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  alert("تم تصدير الموقع بالكامل بنجاح");
+}
+
+async function importAllData() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json';
+  input.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (imported.settings) { settings = imported.settings; await setData("cg_settings", settings); }
+        if (imported.products) { products = imported.products; await setData("cg_products", products); }
+        if (imported.meshes) { meshes = imported.meshes; await setData("cg_meshes", meshes); }
+        if (imported.quotes) { quotes = imported.quotes; await setData("cg_quotes", quotes); }
+        if (imported.columnWidths) {
+          currentColumnWidths = { ...defaultColumnWidths, ...imported.columnWidths };
+          await setData("cg_column_widths", currentColumnWidths);
+        }
+        alert("تم استيراد الموقع بالكامل بنجاح! سيتم تحديث الصفحة.");
+        location.reload();
+      } catch(err) {
+        alert("الملف غير صالح");
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+document.getElementById("importDataBtn").addEventListener("click", importAllData);
+
+// ============================================================
+// 15. التهيئة النهائية
+// ============================================================
+document.addEventListener("input", function(e) {
+  if (e.target.classList.contains("editable-textarea")) {
+    const parent = e.target.parentElement;
+    const printDiv = parent.querySelector(".print-text");
+    if (printDiv) {
+      printDiv.textContent = e.target.value;
+    }
+  }
+});
+
+window.editDimension = editDimension;
+window.updateRowLabel = updateRowLabel;
+window.autoRowTotal = autoRowTotal;
+window.regenerateGrandTotal = regenerateGrandTotal;
+window.updateDiscountAndTotals = updateDiscountAndTotals;
+window.changeStyleImage = changeStyleImage;
+window.uploadCustomImage = uploadCustomImage;
+window.removeCustomImage = removeCustomImage;
+window.saveCurrentQuoteChanges = saveCurrentQuoteChanges;
+
+window.addEventListener('beforeunload', function() {
+  autoSaveCurrentState();
+  if (quotes && quotes.length) {
+    setData("cg_quotes", quotes);
+  }
+});
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await loadAllData();
+  document.getElementById("importDataBtn").addEventListener("click", importAllData);
+  updateProductFormulaSelect();
+  renderFormulas();
+  renderMeshAdmin();
+  renderQuotesAdmin();
+  if (!builderItems.length) addItemRow();
+});
+</script>
+</body>
+</html>
